@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId)
+                            && request.resource.data.userId == userId;
+
+      match /{collection}/{documentId} {
+        allow read, delete: if owns(userId)
+                            && collection in [
+                              'tasks',
+                              'lectures',
+                              'assignments',
+                              'appointments',
+                              'subjects',
+                              'study_materials'
+                            ];
+        allow create, update: if owns(userId)
+                              && collection in [
+                                'tasks',
+                                'lectures',
+                                'assignments',
+                                'appointments',
+                                'subjects',
+                                'study_materials'
+                              ]
+                              && request.resource.data.userId == userId;
+      }
+    }
+  }
+}

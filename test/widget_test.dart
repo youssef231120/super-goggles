@@ -1,0 +1,1240 @@
+import 'package:flutter/material.dart';
+
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_student_planner/features/authentication/domain/entities/authenticated_user.dart';
+import 'package:smart_student_planner/features/authentication/domain/entities/authentication_failure.dart';
+import 'package:smart_student_planner/features/authentication/domain/entities/profile_failure.dart';
+import 'package:smart_student_planner/features/authentication/domain/entities/student_profile.dart';
+import 'package:smart_student_planner/features/authentication/domain/repositories/authentication_repository.dart';
+import 'package:smart_student_planner/features/authentication/domain/repositories/student_profile_repository.dart';
+import 'package:smart_student_planner/features/settings/domain/settings_repository.dart';
+import 'package:smart_student_planner/features/planner/domain/entities/planner_item.dart';
+import 'package:smart_student_planner/features/planner/domain/repositories/planner_repository.dart';
+import 'package:smart_student_planner/main.dart';
+import 'package:file_picker/file_picker.dart';
+
+void main() {
+  testWidgets('home shows truthful empty states without demo data', (
+    tester,
+  ) async {
+    await _pumpApp(tester, _MemorySettingsRepository());
+
+    expect(find.text('Welcome back, Alex Morgan'), findsOneWidget);
+    expect(find.text('Task overview'), findsOneWidget);
+    expect(find.text('0 of 0'), findsOneWidget);
+    expect(find.text("Today's tasks"), findsOneWidget);
+    expect(
+      find.text('Tasks due today will appear here as you add them.'),
+      findsOneWidget,
+    );
+    expect(find.text('Review cell biology'), findsNothing);
+    expect(find.byKey(const ValueKey('home-quick-add')), findsOneWidget);
+  });
+
+  testWidgets('home task summary and focus update after task CRUD', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add task').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Undated study task',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('navigation-0')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('home-task-total'))).data,
+      '1',
+    );
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('home-task-completed')))
+          .data,
+      '0 of 1',
+    );
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('home-task-remaining')))
+          .data,
+      '1',
+    );
+    await tester.ensureVisible(find.text('Undated study task'));
+    expect(find.text('Undated study task'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('navigation-0')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('home-task-total'))).data,
+      '1',
+    );
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('home-task-completed')))
+          .data,
+      '1 of 1',
+    );
+    expect(
+      tester
+          .widget<Text>(find.byKey(const ValueKey('home-task-remaining')))
+          .data,
+      '0',
+    );
+    expect(find.text('Undated study task'), findsNothing);
+  });
+
+  testWidgets('home dashboard shows actual tasks, lectures, and deadlines', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    final today = DateUtils.dateOnly(DateTime.now());
+    planner.items.addAll([
+      PlannerItem(
+        id: 'done-today',
+        userId: 'test-user',
+        kind: PlannerKind.task,
+        title: 'Review lab notes',
+        status: 'completed',
+        dateTime: today.add(const Duration(hours: 9)),
+      ),
+      PlannerItem(
+        id: 'open-today',
+        userId: 'test-user',
+        kind: PlannerKind.task,
+        title: 'Prepare lab questions',
+        dateTime: today.add(const Duration(hours: 11)),
+      ),
+      PlannerItem(
+        id: 'next-lecture',
+        userId: 'test-user',
+        kind: PlannerKind.lecture,
+        title: 'Physics lecture',
+        dateTime: today.add(const Duration(days: 1, hours: 10)),
+      ),
+      PlannerItem(
+        id: 'assignment-deadline',
+        userId: 'test-user',
+        kind: PlannerKind.assignment,
+        title: 'Submit essay',
+        dateTime: today.add(const Duration(days: 2)),
+      ),
+    ]);
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+
+    expect(find.text('1 of 2'), findsOneWidget);
+    expect(find.text('Review lab notes'), findsOneWidget);
+    expect(find.text('Prepare lab questions'), findsWidgets);
+    expect(find.text('Physics lecture'), findsOneWidget);
+    expect(find.text('Submit essay'), findsWidgets);
+    expect(find.text('4 of 6'), findsNothing);
+  });
+
+  testWidgets('Quick Add opens the selected creation flow', (tester) async {
+    final planner = _TestPlannerRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('home-quick-add')));
+    await tester.pumpAndSettle();
+    expect(find.text('Add task'), findsWidgets);
+    expect(find.text('Add lecture'), findsWidgets);
+    expect(find.text('Add assignment'), findsWidgets);
+    expect(find.text('Add appointment'), findsOneWidget);
+    expect(find.text('Upload material'), findsOneWidget);
+    expect(find.text('Add subject'), findsOneWidget);
+
+    await tester.tap(find.text('Add lecture').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Organic chemistry lecture',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(
+      planner.items
+          .singleWhere((item) => item.kind == PlannerKind.lecture)
+          .title,
+      'Organic chemistry lecture',
+    );
+  });
+
+  testWidgets('Quick Add task saves and updates the Home dashboard', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('home-quick-add')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add task').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Quick-added study task',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(planner.items.single.title, 'Quick-added study task');
+
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('home-task-total'))).data,
+      '1',
+    );
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('home-task-remaining'))).data,
+      '1',
+    );
+  });
+
+  testWidgets('bottom navigation and notes entry open real pages', (
+    tester,
+  ) async {
+    await _pumpApp(tester, _MemorySettingsRepository());
+
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('No tasks yet'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('navigation-0')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('quick-notes')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('quick-notes')));
+    await tester.pumpAndSettle();
+    expect(find.text('A space for your thoughts'), findsOneWidget);
+  });
+
+  testWidgets('tasks can be created, completed, edited, and deleted', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Add task').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Lab report');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lab report'), findsOneWidget);
+
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle();
+    expect(planner.items.single.isCompleted, isTrue);
+
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Final lab report',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Final lab report'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(planner.items, isEmpty);
+    expect(find.text('No tasks yet'), findsOneWidget);
+  });
+
+  testWidgets('subjects can be created, edited, linked, and safely deleted', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.menu_book_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('No subjects yet'), findsOneWidget);
+
+    await tester.tap(find.text('Add subject'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Chemistry');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chemistry'), findsOneWidget);
+    final subject = planner.items.singleWhere(
+      (item) => item.kind == PlannerKind.subject,
+    );
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add task').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Lab preparation');
+    await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Chemistry').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    final task = planner.items.singleWhere(
+      (item) => item.kind == PlannerKind.task,
+    );
+    expect(task.subjectId, subject.id);
+    expect(task.subjectName, 'Chemistry');
+
+    await tester.tap(find.byIcon(Icons.menu_book_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Organic chemistry',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(
+      planner.items
+          .singleWhere((item) => item.kind == PlannerKind.subject)
+          .title,
+      'Organic chemistry',
+    );
+
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(
+      planner.items.where((item) => item.kind == PlannerKind.subject),
+      isEmpty,
+    );
+    expect(
+      planner.items.where((item) => item.kind == PlannerKind.task),
+      hasLength(1),
+    );
+  });
+
+  testWidgets('lectures can be created, edited, and deleted', (tester) async {
+    final planner = _TestPlannerRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More planner tools'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lectures'));
+    await tester.pumpAndSettle();
+    expect(find.text('No lectures yet'), findsOneWidget);
+
+    await tester.tap(find.text('Add lecture').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Physics seminar');
+    await tester.enterText(find.byType(TextFormField).at(2), 'Dr. Farah');
+    await tester.enterText(find.byType(TextFormField).at(3), 'Room 12');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Physics seminar'), findsOneWidget);
+    expect(
+      planner.items
+          .singleWhere((item) => item.kind == PlannerKind.lecture)
+          .lecturer,
+      'Dr. Farah',
+    );
+
+    await tester.tap(find.byIcon(Icons.more_vert).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Physics lecture');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Physics lecture'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.more_vert).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(
+      planner.items.where((item) => item.kind == PlannerKind.lecture),
+      isEmpty,
+    );
+  });
+
+  testWidgets('assignments support priorities, status updates, and deletion', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More planner tools'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Assignments'));
+    await tester.pumpAndSettle();
+    expect(find.text('No assignments yet'), findsOneWidget);
+
+    await tester.tap(find.text('Add assignment').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Research summary',
+    );
+    await tester.tap(find.byType(DropdownButtonFormField<PlannerPriority>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('High').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButtonFormField<String>).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Submitted').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Research summary'), findsOneWidget);
+    var assignment = planner.items.singleWhere(
+      (item) => item.kind == PlannerKind.assignment,
+    );
+    expect(assignment.priority, PlannerPriority.high);
+    expect(assignment.status, 'submitted');
+
+    await tester.tap(find.byIcon(Icons.more_vert).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Final research summary',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    assignment = planner.items.singleWhere(
+      (item) => item.kind == PlannerKind.assignment,
+    );
+    expect(assignment.title, 'Final research summary');
+    expect(assignment.status, 'submitted');
+
+    await tester.tap(find.byIcon(Icons.more_vert).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(
+      planner.items.where((item) => item.kind == PlannerKind.assignment),
+      isEmpty,
+    );
+  });
+
+  testWidgets('study materials are searchable and require an upload', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    planner.items.add(
+      const PlannerItem(
+        id: 'existing-material',
+        userId: 'test-user',
+        kind: PlannerKind.studyMaterial,
+        title: 'Microscopy notes',
+        attachments: [
+          PlannerAttachment(
+            name: 'cell-notes.pdf',
+            storagePath: 'users/test-user/study_materials/item/cell-notes.pdf',
+            downloadUrl: 'https://example.test/cell-notes.pdf',
+            size: 128,
+            contentType: 'application/pdf',
+          ),
+        ],
+      ),
+    );
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+    await tester.tap(find.byKey(const ValueKey('navigation-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More planner tools'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Study materials'));
+    await tester.pumpAndSettle();
+    expect(find.text('Microscopy notes'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const ValueKey('study-material-search')),
+      'biology',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('No study materials match your search.'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('study-material-search')),
+      'microscopy',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Microscopy notes'), findsOneWidget);
+
+    await tester.tap(find.text('Upload material').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'New notes');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Select at least one file before saving study material.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('calendar switches views and shows scheduled user events', (
+    tester,
+  ) async {
+    final planner = _TestPlannerRepository();
+    planner.items.add(
+      PlannerItem(
+        id: 'calendar-appointment',
+        userId: 'test-user',
+        kind: PlannerKind.appointment,
+        title: 'Advisor meeting',
+        dateTime: DateUtils.dateOnly(DateTime.now())
+            .add(const Duration(hours: 13)),
+        location: 'Student center',
+      ),
+    );
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      plannerRepository: planner,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('navigation-2')));
+    await tester.pumpAndSettle();
+    expect(find.text('Advisor meeting'), findsOneWidget);
+    await tester.tap(find.text('Week'));
+    await tester.pumpAndSettle();
+    expect(find.text('Advisor meeting'), findsOneWidget);
+    await tester.tap(find.text('Day'));
+    await tester.pumpAndSettle();
+    expect(find.text('Advisor meeting'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Add appointment'));
+    await tester.pumpAndSettle();
+    expect(find.text('Appointments'), findsOneWidget);
+    expect(find.text('Advisor meeting'), findsOneWidget);
+
+    await tester.tap(find.text('Add appointment').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Study group');
+    await tester.enterText(find.byType(TextFormField).at(2), 'Library');
+    await tester.ensureVisible(find.byTooltip('Appointment date and time'));
+    await tester.tap(find.byTooltip('Appointment date and time'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    final created = planner.items.singleWhere(
+      (item) => item.title == 'Study group',
+    );
+    expect(created.kind, PlannerKind.appointment);
+    expect(created.location, 'Library');
+    expect(created.dateTime, isNotNull);
+  });
+
+  testWidgets('language and theme switch immediately and are persisted', (
+    tester,
+  ) async {
+    final repository = _MemorySettingsRepository();
+    final profiles = _TestStudentProfileRepository();
+    await _pumpApp(tester, repository, profileRepository: profiles);
+
+    await tester.tap(find.byKey(const ValueKey('navigation-4')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Arabic'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Arabic'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('المظهر'), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.text('اللغة'))),
+      TextDirection.rtl,
+    );
+    expect(repository.savedLocale, const Locale('ar'));
+    expect(profiles.savedProfile?.language, 'ar');
+
+    await tester.ensureVisible(find.text('داكن'));
+    await tester.tap(find.text('داكن'));
+    await tester.pumpAndSettle();
+    expect(
+      Theme.of(tester.element(find.text('اللغة'))).brightness,
+      Brightness.dark,
+    );
+    expect(repository.savedThemeMode, ThemeMode.dark);
+    expect(profiles.savedProfile?.theme, 'dark');
+
+    await tester.ensureVisible(find.text('فاتح'));
+    await tester.tap(find.text('فاتح'));
+    await tester.pumpAndSettle();
+    expect(
+      Theme.of(tester.element(find.text('اللغة'))).brightness,
+      Brightness.light,
+    );
+
+    await tester.ensureVisible(find.text('النظام'));
+    await tester.tap(find.text('النظام'));
+    await tester.pumpAndSettle();
+    expect(repository.savedThemeMode, ThemeMode.system);
+
+    await tester.ensureVisible(find.text('English'));
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(
+      Directionality.of(tester.element(find.text('Language'))),
+      TextDirection.ltr,
+    );
+    expect(repository.savedLocale, const Locale('en'));
+  });
+
+  testWidgets('system theme follows device brightness changes', (tester) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      initialThemeMode: ThemeMode.system,
+    );
+    expect(
+      Theme.of(tester.element(find.text('Welcome back, Alex Morgan')))
+          .brightness,
+      Brightness.dark,
+    );
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await tester.pumpAndSettle();
+    expect(
+      Theme.of(tester.element(find.text('Welcome back, Alex Morgan')))
+          .brightness,
+      Brightness.light,
+    );
+  });
+
+  testWidgets('home and profile fit a small Arabic dark-mode screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      initialThemeMode: ThemeMode.dark,
+      initialLocale: const Locale('ar'),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('navigation-4')));
+    await tester.pumpAndSettle();
+    expect(find.text('المظهر'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('onboarding changes language and completes into registration', (
+    tester,
+  ) async {
+    final settings = _MemorySettingsRepository();
+    await _pumpApp(
+      tester,
+      settings,
+      onboardingCompleted: false,
+      authenticationRepository: _TestAuthenticationRepository(
+        authenticated: false,
+      ),
+    );
+
+    expect(find.text('Organize Your Student Life'), findsOneWidget);
+    await tester.tap(find.text('العربية'));
+    await tester.pumpAndSettle();
+    expect(find.text('نظّم حياتك الدراسية'), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.text('العربية'))),
+      TextDirection.rtl,
+    );
+    expect(settings.savedLocale, const Locale('ar'));
+
+    await tester.tap(find.text('تخطي'));
+    await tester.pumpAndSettle();
+    expect(find.text('أهلًا بعودتك'), findsOneWidget);
+    expect(settings.onboardingCompleted, isTrue);
+  });
+
+  testWidgets('onboarding next, back, and get started navigate correctly', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final settings = _MemorySettingsRepository();
+    await _pumpApp(
+      tester,
+      settings,
+      onboardingCompleted: false,
+      authenticationRepository: _TestAuthenticationRepository(
+        authenticated: false,
+      ),
+    );
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Plan Your Study Smarter'), findsOneWidget);
+    expect(find.bySemanticsLabel('Page 2 of 4'), findsOneWidget);
+    semantics.dispose();
+
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Organize Your Student Life'), findsOneWidget);
+
+    for (var page = 1; page < 4; page++) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Everything In One Place'), findsOneWidget);
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+    expect(find.text('Create your account'), findsOneWidget);
+    expect(settings.onboardingCompleted, isTrue);
+  });
+
+  testWidgets('login validation is localized and does not leave the page', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      onboardingCompleted: true,
+      authenticationRepository: _TestAuthenticationRepository(
+        authenticated: false,
+      ),
+    );
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your email address.'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('registration and password reset show validation errors', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      onboardingCompleted: true,
+      authenticationRepository: _TestAuthenticationRepository(
+        authenticated: false,
+      ),
+    );
+
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your full name.'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Forgot password?'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reset your password'), findsOneWidget);
+    await tester.tap(find.text('Send reset link'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your email address.'), findsOneWidget);
+    expect(find.text('Reset your password'), findsOneWidget);
+  });
+
+  testWidgets('login stays usable on a small screen with the keyboard open', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      onboardingCompleted: true,
+      authenticationRepository: _TestAuthenticationRepository(
+        authenticated: false,
+      ),
+    );
+    await tester.showKeyboard(find.byType(TextFormField).first);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('student profile can be skipped and personalizes home', (
+    tester,
+  ) async {
+    final profileRepository = _EmptyStudentProfileRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      onboardingCompleted: true,
+      profileRepository: profileRepository,
+    );
+
+    expect(find.text('Set Up Your Student Profile'), findsOneWidget);
+    await tester.ensureVisible(find.text('Skip for now'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip for now'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back, Alex Morgan'), findsOneWidget);
+    expect(profileRepository.savedProfile?.fullName, 'Alex Morgan');
+    expect(profileRepository.savedProfile?.university, isNull);
+    expect(profileRepository.savedProfile?.studyGoals, isEmpty);
+  });
+
+  testWidgets('profile can be edited and cloud logout returns to login', (
+    tester,
+  ) async {
+    final profiles = _TestStudentProfileRepository();
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      profileRepository: profiles,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('navigation-4')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Edit profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit your student profile'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Save changes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save changes'));
+    await tester.pumpAndSettle();
+    expect(profiles.savedProfile?.fullName, 'Alex Morgan');
+    expect(find.text('Welcome back, Alex Morgan'), findsOneWidget);
+    expect(find.text('Your profile is ready. Welcome in.'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('navigation-4')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Sign out'));
+    await tester.tap(find.text('Sign out'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('Firebase setup failure is localized and does not fake login', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      onboardingCompleted: true,
+      authenticationRepository: _TestAuthenticationRepository(
+        authenticated: false,
+        authenticationFailure: const AuthenticationFailure(
+          AuthenticationFailureCode.configurationRequired,
+        ),
+      ),
+    );
+    await tester.enterText(
+      find.byType(TextFormField).at(0),
+      'student@example.com',
+    );
+    await tester.enterText(find.byType(TextFormField).at(1), 'secure123');
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        "Email and password sign-in isn't enabled for this Firebase project. Enable it in Firebase Console under Authentication > Sign-in method.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('Firebase setup failure is localized in Arabic RTL', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      onboardingCompleted: true,
+      initialLocale: const Locale('ar'),
+      authenticationRepository: _TestAuthenticationRepository(
+        authenticated: false,
+        authenticationFailure: const AuthenticationFailure(
+          AuthenticationFailureCode.configurationRequired,
+        ),
+      ),
+    );
+    await tester.enterText(
+      find.byType(TextFormField).at(0),
+      'student@example.com',
+    );
+    await tester.enterText(find.byType(TextFormField).at(1), 'secure123');
+    await tester.tap(find.text('تسجيل الدخول'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'تسجيل الدخول بالبريد الإلكتروني وكلمة المرور غير مفعّل لهذا المشروع. فعّله من Firebase Console ضمن Authentication ثم Sign-in method.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      Directionality.of(tester.element(find.text('أهلًا بعودتك'))),
+      TextDirection.rtl,
+    );
+  });
+
+  testWidgets('profile read failures show retry state rather than setup', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      profileRepository: _FailingStudentProfileRepository(),
+    );
+
+    expect(
+      find.text('Your profile is temporarily unavailable'),
+      findsOneWidget,
+    );
+    expect(
+      find.text(
+        "Your profile couldn't be reached. Check your connection and try again.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Set Up Your Student Profile'), findsNothing);
+  });
+
+  testWidgets('offline cached profile is clearly identified', (tester) async {
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      profileRepository: _OfflineCachedStudentProfileRepository(),
+    );
+
+    expect(
+      find.text(
+        'Offline: showing your last synced profile. Changes will need an internet connection to sync.',
+      ),
+      findsOneWidget,
+    );
+  });
+}
+
+Future<void> _pumpApp(
+  WidgetTester tester,
+  SettingsRepository repository, {
+  ThemeMode initialThemeMode = ThemeMode.system,
+  Locale initialLocale = const Locale('en'),
+  bool onboardingCompleted = true,
+  AuthenticationRepository? authenticationRepository,
+  StudentProfileRepository? profileRepository,
+  PlannerRepository? plannerRepository,
+}) async {
+  await tester.pumpWidget(
+    SmartStudentPlannerApp(
+      settingsRepository: repository,
+      initialThemeMode: initialThemeMode,
+      initialLocale: initialLocale,
+      onboardingCompleted: onboardingCompleted,
+      authenticationRepository:
+          authenticationRepository ?? _TestAuthenticationRepository(),
+      profileRepository: profileRepository ?? _TestStudentProfileRepository(),
+      plannerRepository: plannerRepository ?? _TestPlannerRepository(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+class _TestPlannerRepository implements PlannerRepository {
+  int _nextId = 0;
+  final List<PlannerItem> items = [];
+  final _changes = StreamController<List<PlannerItem>>.broadcast(sync: true);
+
+  @override
+  String newId(String userId, PlannerKind kind) =>
+      'test-${kind.name}-${_nextId++}';
+
+  @override
+  Stream<List<PlannerItem>> watchItems(String userId) =>
+      Stream.multi((controller) {
+        controller.add(List.unmodifiable(items));
+        final subscription = _changes.stream.listen(
+          controller.add,
+          onError: controller.addError,
+        );
+        controller.onCancel = subscription.cancel;
+      });
+
+  @override
+  Future<void> save(PlannerItem item) async {
+    items.removeWhere((value) => value.id == item.id);
+    items.add(item);
+    _changes.add(List.unmodifiable(items));
+  }
+
+  @override
+  Future<void> delete(PlannerItem item) async {
+    items.removeWhere((value) => value.id == item.id);
+    _changes.add(List.unmodifiable(items));
+  }
+
+  @override
+  Future<void> deleteAttachment({
+    required String userId,
+    required PlannerAttachment attachment,
+  }) async {}
+
+  @override
+  Future<PlannerAttachment> uploadAttachment({
+    required String userId,
+    required PlannerKind kind,
+    required String itemId,
+    required PlatformFile file,
+    void Function(double progress)? onProgress,
+  }) => throw UnsupportedError('Uploads are not used in widget tests.');
+}
+
+class _MemorySettingsRepository implements SettingsRepository {
+  ThemeMode? savedThemeMode;
+  Locale? savedLocale;
+  bool? onboardingCompleted;
+
+  @override
+  Future<AppSettings> loadSettings() async => const AppSettings(
+    themeMode: ThemeMode.system,
+    locale: Locale('en'),
+    onboardingCompleted: true,
+  );
+
+  @override
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    savedThemeMode = mode;
+  }
+
+  @override
+  Future<void> saveLocale(Locale locale) async {
+    savedLocale = locale;
+  }
+
+  @override
+  Future<void> saveOnboardingCompleted(bool completed) async {
+    onboardingCompleted = completed;
+  }
+}
+
+class _TestAuthenticationRepository implements AuthenticationRepository {
+  _TestAuthenticationRepository({
+    this.authenticated = true,
+    this.authenticationFailure,
+  });
+
+  final bool authenticated;
+  final AuthenticationFailure? authenticationFailure;
+  static const _user = AuthenticatedUser(
+    userId: 'test-user',
+    email: 'student@example.com',
+    fullName: 'Alex Morgan',
+  );
+
+  @override
+  Stream<AuthenticatedUser?> authStateChanges() =>
+      Stream<AuthenticatedUser?>.value(authenticated ? _user : null);
+
+  @override
+  Future<AuthenticatedUser?> currentUser() async =>
+      authenticated ? _user : null;
+
+  @override
+  Future<AuthenticatedUser> register({
+    required String fullName,
+    required String email,
+    required String password,
+  }) async => _user;
+
+  @override
+  Future<AuthenticatedUser> signIn({
+    required String email,
+    required String password,
+  }) async {
+    final failure = authenticationFailure;
+    if (failure != null) throw failure;
+    return _user;
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) async {}
+
+  @override
+  Future<void> signOut() async {}
+}
+
+class _TestStudentProfileRepository implements StudentProfileRepository {
+  StudentProfile? savedProfile;
+
+  @override
+  Future<StudentProfile?> getForUser(String userId) async =>
+      savedProfile ??
+      StudentProfile(
+        userId: userId,
+        fullName: 'Alex Morgan',
+        email: 'student@example.com',
+        language: 'en',
+        theme: 'system',
+      );
+
+  @override
+  Future<bool> exists(String userId) async => true;
+
+  @override
+  Future<void> create(StudentProfile profile) async {
+    savedProfile = profile;
+  }
+
+  @override
+  Future<void> update(StudentProfile profile) async {
+    savedProfile = profile;
+  }
+
+  @override
+  Future<void> delete(String userId) async {}
+}
+
+class _FailingStudentProfileRepository implements StudentProfileRepository {
+  @override
+  Future<StudentProfile?> getForUser(String userId) =>
+      Future<StudentProfile?>.error(
+        const ProfileFailure(ProfileFailureCode.network),
+      );
+
+  @override
+  Future<bool> exists(String userId) async => false;
+
+  @override
+  Future<void> create(StudentProfile profile) async {}
+
+  @override
+  Future<void> update(StudentProfile profile) async {}
+
+  @override
+  Future<void> delete(String userId) async {}
+}
+
+class _OfflineCachedStudentProfileRepository
+    implements StudentProfileRepository {
+  @override
+  Future<StudentProfile?> getForUser(String userId) async => StudentProfile(
+    userId: userId,
+    fullName: 'Alex Morgan',
+    email: 'student@example.com',
+    isFromOfflineCache: true,
+    language: 'en',
+    theme: 'system',
+  );
+
+  @override
+  Future<bool> exists(String userId) async => true;
+
+  @override
+  Future<void> create(StudentProfile profile) async {}
+
+  @override
+  Future<void> update(StudentProfile profile) async {}
+
+  @override
+  Future<void> delete(String userId) async {}
+}
+
+class _EmptyStudentProfileRepository implements StudentProfileRepository {
+  StudentProfile? savedProfile;
+
+  @override
+  Future<StudentProfile?> getForUser(String userId) async => null;
+
+  @override
+  Future<bool> exists(String userId) async => savedProfile != null;
+
+  @override
+  Future<void> create(StudentProfile profile) async {
+    savedProfile = profile;
+  }
+
+  @override
+  Future<void> update(StudentProfile profile) async {
+    savedProfile = profile;
+  }
+
+  @override
+  Future<void> delete(String userId) async {
+    savedProfile = null;
+  }
+}

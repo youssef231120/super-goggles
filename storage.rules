@@ -1,0 +1,40 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function supportedFile() {
+      return request.resource.size <= 10 * 1024 * 1024
+          && request.resource.contentType in [
+            'application/pdf',
+            'application/msword',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/vnd.ms-powerpoint',
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+          ];
+    }
+
+    match /users/{userId}/{collection}/{itemId}/{fileName} {
+      function allowedCollection() {
+        return collection in [
+          'tasks',
+          'lectures',
+          'assignments',
+          'appointments',
+          'subjects',
+          'study_materials'
+        ];
+      }
+
+      allow read, delete: if owns(userId) && allowedCollection();
+      allow create, update: if owns(userId)
+                            && allowedCollection()
+                            && supportedFile();
+    }
+  }
+}
