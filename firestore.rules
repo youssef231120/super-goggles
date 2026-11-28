@@ -18,7 +18,9 @@ service cloud.firestore {
                               'assignments',
                               'appointments',
                               'subjects',
-                              'study_materials'
+                              'study_materials',
+                              'notifications',
+                              'notification_settings'
                             ];
         allow create, update: if owns(userId)
                               && collection in [
@@ -27,7 +29,9 @@ service cloud.firestore {
                                 'assignments',
                                 'appointments',
                                 'subjects',
-                                'study_materials'
+                                'study_materials',
+                                'notifications',
+                                'notification_settings'
                               ]
                               && request.resource.data.userId == userId;
       }

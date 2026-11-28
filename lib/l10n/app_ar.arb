@@ -304,5 +304,99 @@
     "materialsNoResults": "لا توجد مواد دراسية تطابق بحثك.",
     "plannerCollections": "أدوات المخطط الإضافية",
     "plannerFileTooLarge": "اختر ملفًا أصغر من ١٠ ميغابايت.",
-    "plannerFileReadError": "تعذّرت قراءة هذا الملف. اختره مرة أخرى."
+    "plannerFileReadError": "تعذّرت قراءة هذا الملف. اختره مرة أخرى.",
+    "notificationsTitle": "الإشعارات",
+    "notificationsHistoryTab": "السجل",
+    "notificationsSettingsTab": "الإعدادات",
+    "notificationsMarkAllRead": "تحديد الكل كمقروء",
+    "notificationsMarkRead": "تحديد كمقروء",
+    "notificationsEmptyTitle": "لا توجد إشعارات بعد",
+    "notificationsEmptyBody": "ستظهر هنا تذكيرات المهام والواجبات والمحاضرات القادمة.",
+    "notificationsLoadError": "تعذّر تحميل الإشعارات. تحقق من اتصالك وحاول مجددًا.",
+    "notificationsSaveError": "تعذّر حفظ إعدادات الإشعارات. يرجى المحاولة مرة أخرى.",
+    "notificationsPermissionTitle": "الإشعارات غير مفعّلة",
+    "notificationsPermissionBody": "اسمح بإذن الإشعارات لتصلك تذكيرات الدراسة في وقتها.",
+    "notificationsPermissionAction": "تفعيل الإشعارات",
+    "notificationsExactAlarmTitle": "التوقيت الدقيق للتنبيهات متوقف",
+    "notificationsExactAlarmBody": "اسمح بالمنبهات الدقيقة لتصل التذكيرات في الدقيقة المحددة تمامًا.",
+    "notificationsExactAlarmAction": "السماح بالتوقيت الدقيق",
+    "notificationsOpenSettings": "إعدادات النظام",
+    "notificationsTypesTitle": "أنواع التذكيرات",
+    "notificationsTypesSubtitle": "اختر أحداث الدراسة التي ترسل تذكيرًا وموعد التنبيه المسبق.",
+    "notificationsTaskReminders": "تذكيرات مواعيد المهام",
+    "notificationsAssignmentReminders": "تذكيرات مواعيد تسليم الواجبات",
+    "notificationsLectureReminders": "تذكيرات المحاضرات القادمة",
+    "notificationsTimingLabel": "التذكير قبل الموعد",
+    "notificationsTimingMinutes": "قبل {minutes} دقيقة",
+    "@notificationsTimingMinutes": {
+      "placeholders": {
+        "minutes": {
+          "type": "int"
+        }
+      }
+    },
+    "notificationsTimingHours": "قبل {hours} ساعة",
+    "@notificationsTimingHours": {
+      "placeholders": {
+        "hours": {
+          "type": "int"
+        }
+      }
+    },
+    "notificationsTimingDays": "قبل {days} يوم",
+    "@notificationsTimingDays": {
+      "placeholders": {
+        "days": {
+          "type": "int"
+        }
+      }
+    },
+    "notificationsCustomTiming": "توقيت مخصص",
+    "notificationsCustomMinutesLabel": "عدد الدقائق قبل الموعد (١–١٠٠٨٠)",
+    "notificationsCustomMinutesInvalid": "أدخل رقمًا بين ١ و١٠٠٨٠ دقيقة.",
+    "notificationsScheduledSummary": "تمت جدولة {count} تذكيرات قادمة",
+    "@notificationsScheduledSummary": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "notificationsSendTest": "إرسال إشعار تجريبي",
+    "notificationsTestTitle": "اختبار تذكيرات الدراسة",
+    "notificationsTestBody": "الإشعارات تعمل على هذا الجهاز.",
+    "notificationsTestSent": "تم إرسال الإشعار التجريبي.",
+    "notificationsTaskReminderTitle": "مهمة مستحقة قريبًا: {title}",
+    "@notificationsTaskReminderTitle": {
+      "placeholders": {
+        "title": {}
+      }
+    },
+    "notificationsAssignmentReminderTitle": "موعد تسليم واجب: {title}",
+    "@notificationsAssignmentReminderTitle": {
+      "placeholders": {
+        "title": {}
+      }
+    },
+    "notificationsLectureReminderTitle": "محاضرة قادمة: {title}",
+    "@notificationsLectureReminderTitle": {
+      "placeholders": {
+        "title": {}
+      }
+    },
+    "notificationsReminderTimeBody": "الموعد المحدد: {time}",
+    "@notificationsReminderTimeBody": {
+      "placeholders": {
+        "time": {}
+      }
+    },
+    "notificationsUnreadBadge": "{count} غير مقروء",
+    "@notificationsUnreadBadge": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "notificationsProfileSubtitle": "إدارة تذكيرات الدراسة وتوقيت التنبيهات"
 }

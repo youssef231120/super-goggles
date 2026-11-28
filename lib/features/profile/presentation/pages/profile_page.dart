@@ -7,6 +7,9 @@ import 'package:smart_student_planner/features/authentication/presentation/widge
 import 'package:smart_student_planner/features/authentication/presentation/widgets/authentication_error_text.dart';
 import 'package:smart_student_planner/features/authentication/presentation/widgets/offline_profile_notice.dart';
 import 'package:smart_student_planner/features/authentication/domain/entities/student_profile.dart';
+import 'package:smart_student_planner/features/notifications/presentation/cubit/notification_cubit.dart';
+import 'package:smart_student_planner/features/notifications/presentation/pages/notifications_page.dart';
+import 'package:smart_student_planner/features/planner/presentation/cubit/planner_cubit.dart';
 import 'package:smart_student_planner/features/settings/presentation/cubit/language_cubit.dart';
 import 'package:smart_student_planner/features/settings/presentation/cubit/theme_cubit.dart';
 import 'package:smart_student_planner/l10n/app_localizations.dart';
@@ -82,6 +85,8 @@ class ProfilePage extends StatelessWidget {
                 profile: profile,
                 onSave: onSave,
               ),
+              const SizedBox(height: AppSpacing.md),
+              _NotificationsEntryCard(colors: colors),
               const SizedBox(height: AppSpacing.section),
               BlocBuilder<AuthenticationCubit, AuthenticationState>(
                 builder: (context, state) => Column(
@@ -333,4 +338,83 @@ class _AppearanceSettingsCardState extends State<_AppearanceSettingsCard> {
         language: language ?? widget.profile.language,
         theme: theme ?? widget.profile.theme,
       );
+}
+
+class _NotificationsEntryCard extends StatelessWidget {
+  const _NotificationsEntryCard({required this.colors});
+
+  final AppColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final unreadCount = context.select<NotificationCubit, int>(
+      (cubit) => cubit.state.unreadCount,
+    );
+
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: colors.outline),
+        boxShadow: AppShadows.card(colors),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          key: const ValueKey('profile-notifications-entry'),
+          leading: Icon(
+            Icons.notifications_none_rounded,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          title: Text(l10n.notificationsTitle),
+          subtitle: Text(l10n.notificationsProfileSubtitle),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (unreadCount > 0)
+                Container(
+                  margin: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.primarySoft,
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                  ),
+                  child: Text(
+                    '$unreadCount',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              const Icon(Icons.chevron_right_rounded),
+            ],
+          ),
+          onTap: () {
+            final notificationCubit = context.read<NotificationCubit>();
+            final plannerCubit = context.read<PlannerCubit>();
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => MultiBlocProvider(
+                  providers: [
+                    BlocProvider.value(value: notificationCubit),
+                    BlocProvider.value(value: plannerCubit),
+                  ],
+                  child: const NotificationsPage(
+                    initialTab: NotificationsTab.settings,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
 }

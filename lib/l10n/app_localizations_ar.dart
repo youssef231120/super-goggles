@@ -826,4 +826,149 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get plannerFileReadError => 'تعذّرت قراءة هذا الملف. اختره مرة أخرى.';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsHistoryTab => 'السجل';
+
+  @override
+  String get notificationsSettingsTab => 'الإعدادات';
+
+  @override
+  String get notificationsMarkAllRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationsMarkRead => 'تحديد كمقروء';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات بعد';
+
+  @override
+  String get notificationsEmptyBody =>
+      'ستظهر هنا تذكيرات المهام والواجبات والمحاضرات القادمة.';
+
+  @override
+  String get notificationsLoadError =>
+      'تعذّر تحميل الإشعارات. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get notificationsSaveError =>
+      'تعذّر حفظ إعدادات الإشعارات. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get notificationsPermissionTitle => 'الإشعارات غير مفعّلة';
+
+  @override
+  String get notificationsPermissionBody =>
+      'اسمح بإذن الإشعارات لتصلك تذكيرات الدراسة في وقتها.';
+
+  @override
+  String get notificationsPermissionAction => 'تفعيل الإشعارات';
+
+  @override
+  String get notificationsExactAlarmTitle => 'التوقيت الدقيق للتنبيهات متوقف';
+
+  @override
+  String get notificationsExactAlarmBody =>
+      'اسمح بالمنبهات الدقيقة لتصل التذكيرات في الدقيقة المحددة تمامًا.';
+
+  @override
+  String get notificationsExactAlarmAction => 'السماح بالتوقيت الدقيق';
+
+  @override
+  String get notificationsOpenSettings => 'إعدادات النظام';
+
+  @override
+  String get notificationsTypesTitle => 'أنواع التذكيرات';
+
+  @override
+  String get notificationsTypesSubtitle =>
+      'اختر أحداث الدراسة التي ترسل تذكيرًا وموعد التنبيه المسبق.';
+
+  @override
+  String get notificationsTaskReminders => 'تذكيرات مواعيد المهام';
+
+  @override
+  String get notificationsAssignmentReminders =>
+      'تذكيرات مواعيد تسليم الواجبات';
+
+  @override
+  String get notificationsLectureReminders => 'تذكيرات المحاضرات القادمة';
+
+  @override
+  String get notificationsTimingLabel => 'التذكير قبل الموعد';
+
+  @override
+  String notificationsTimingMinutes(int minutes) {
+    return 'قبل $minutes دقيقة';
+  }
+
+  @override
+  String notificationsTimingHours(int hours) {
+    return 'قبل $hours ساعة';
+  }
+
+  @override
+  String notificationsTimingDays(int days) {
+    return 'قبل $days يوم';
+  }
+
+  @override
+  String get notificationsCustomTiming => 'توقيت مخصص';
+
+  @override
+  String get notificationsCustomMinutesLabel =>
+      'عدد الدقائق قبل الموعد (١–١٠٠٨٠)';
+
+  @override
+  String get notificationsCustomMinutesInvalid =>
+      'أدخل رقمًا بين ١ و١٠٠٨٠ دقيقة.';
+
+  @override
+  String notificationsScheduledSummary(int count) {
+    return 'تمت جدولة $count تذكيرات قادمة';
+  }
+
+  @override
+  String get notificationsSendTest => 'إرسال إشعار تجريبي';
+
+  @override
+  String get notificationsTestTitle => 'اختبار تذكيرات الدراسة';
+
+  @override
+  String get notificationsTestBody => 'الإشعارات تعمل على هذا الجهاز.';
+
+  @override
+  String get notificationsTestSent => 'تم إرسال الإشعار التجريبي.';
+
+  @override
+  String notificationsTaskReminderTitle(Object title) {
+    return 'مهمة مستحقة قريبًا: $title';
+  }
+
+  @override
+  String notificationsAssignmentReminderTitle(Object title) {
+    return 'موعد تسليم واجب: $title';
+  }
+
+  @override
+  String notificationsLectureReminderTitle(Object title) {
+    return 'محاضرة قادمة: $title';
+  }
+
+  @override
+  String notificationsReminderTimeBody(Object time) {
+    return 'الموعد المحدد: $time';
+  }
+
+  @override
+  String notificationsUnreadBadge(int count) {
+    return '$count غير مقروء';
+  }
+
+  @override
+  String get notificationsProfileSubtitle =>
+      'إدارة تذكيرات الدراسة وتوقيت التنبيهات';
 }

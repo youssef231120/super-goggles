@@ -302,7 +302,101 @@
     "materialOpenError": "Couldn't open this file. Check your connection and try again.",
     "materialsSearch": "Search study materials",
     "materialsNoResults": "No study materials match your search.",
-    "plannerCollections": "More planner tools",
-    "plannerFileTooLarge": "Choose a file smaller than 10 MB.",
-    "plannerFileReadError": "This file could not be read. Choose it again."
+  "plannerCollections": "More planner tools",
+  "plannerFileTooLarge": "Choose a file smaller than 10 MB.",
+  "plannerFileReadError": "This file could not be read. Choose it again.",
+  "notificationsTitle": "Notifications",
+  "notificationsHistoryTab": "History",
+  "notificationsSettingsTab": "Settings",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsMarkRead": "Mark as read",
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyBody": "Reminders for tasks, assignments, and upcoming lectures will appear here.",
+  "notificationsLoadError": "Couldn't load your notifications. Check your connection and try again.",
+  "notificationsSaveError": "Couldn't save notification settings. Please try again.",
+  "notificationsPermissionTitle": "Notifications are turned off",
+  "notificationsPermissionBody": "Allow notification permission so study reminders can reach you on time.",
+  "notificationsPermissionAction": "Allow notifications",
+  "notificationsExactAlarmTitle": "Exact reminder timing is off",
+  "notificationsExactAlarmBody": "Allow exact alarms so reminders arrive at the exact minute you choose.",
+  "notificationsExactAlarmAction": "Allow exact timing",
+  "notificationsOpenSettings": "System settings",
+  "notificationsTypesTitle": "Reminder types",
+  "notificationsTypesSubtitle": "Choose which study events trigger reminders and how early to notify you.",
+  "notificationsTaskReminders": "Task deadline reminders",
+  "notificationsAssignmentReminders": "Assignment deadline reminders",
+  "notificationsLectureReminders": "Upcoming lecture reminders",
+  "notificationsTimingLabel": "Remind me",
+  "notificationsTimingMinutes": "{minutes} min before",
+  "@notificationsTimingMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTimingHours": "{hours} hr before",
+  "@notificationsTimingHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTimingDays": "{days} day before",
+  "@notificationsTimingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsCustomTiming": "Custom timing",
+  "notificationsCustomMinutesLabel": "Minutes before event (1–10080)",
+  "notificationsCustomMinutesInvalid": "Enter a number between 1 and 10080 minutes.",
+  "notificationsScheduledSummary": "{count} upcoming reminders scheduled",
+  "@notificationsScheduledSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsSendTest": "Send test notification",
+  "notificationsTestTitle": "Study reminder check",
+  "notificationsTestBody": "Notifications are working on this device.",
+  "notificationsTestSent": "Test notification sent.",
+  "notificationsTaskReminderTitle": "Task due soon: {title}",
+  "@notificationsTaskReminderTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationsAssignmentReminderTitle": "Assignment deadline: {title}",
+  "@notificationsAssignmentReminderTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationsLectureReminderTitle": "Upcoming lecture: {title}",
+  "@notificationsLectureReminderTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationsReminderTimeBody": "Scheduled for {time}",
+  "@notificationsReminderTimeBody": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "notificationsUnreadBadge": "{count} unread",
+  "@notificationsUnreadBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsProfileSubtitle": "Manage study reminders and alert timing"
 }

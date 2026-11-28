@@ -9,6 +9,12 @@ import 'package:smart_student_planner/features/authentication/domain/entities/pr
 import 'package:smart_student_planner/features/authentication/domain/entities/student_profile.dart';
 import 'package:smart_student_planner/features/authentication/domain/repositories/authentication_repository.dart';
 import 'package:smart_student_planner/features/authentication/domain/repositories/student_profile_repository.dart';
+import 'package:smart_student_planner/features/notifications/domain/entities/app_notification.dart';
+import 'package:smart_student_planner/features/notifications/domain/entities/notification_permission_status.dart';
+import 'package:smart_student_planner/features/notifications/domain/entities/notification_settings.dart';
+import 'package:smart_student_planner/features/notifications/domain/entities/notification_type.dart';
+import 'package:smart_student_planner/features/notifications/domain/repositories/local_notification_scheduler.dart';
+import 'package:smart_student_planner/features/notifications/domain/repositories/notification_repository.dart';
 import 'package:smart_student_planner/features/settings/domain/settings_repository.dart';
 import 'package:smart_student_planner/features/planner/domain/entities/planner_item.dart';
 import 'package:smart_student_planner/features/planner/domain/repositories/planner_repository.dart';
@@ -988,6 +994,107 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('notifications history supports unread badge, read state, and empty/error states', (
+    tester,
+  ) async {
+    final notifications = _TestNotificationRepository();
+    notifications.history.add(
+      AppNotification(
+        id: 'taskDeadline_t1',
+        userId: 'test-user',
+        itemId: 't1',
+        type: NotificationType.taskDeadline,
+        title: 'Task due soon: Lab report',
+        body: 'Biology',
+        eventDateTime: DateTime.now().add(const Duration(minutes: 30)),
+        scheduledFor: DateTime.now().subtract(const Duration(minutes: 5)),
+      ),
+    );
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      notificationRepository: notifications,
+    );
+
+    expect(find.text('1'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('home-notifications-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Task due soon: Lab report'), findsOneWidget);
+    expect(find.text('1 unread'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('notifications-mark-all-read')));
+    await tester.pumpAndSettle();
+    expect(notifications.history.single.isRead, isTrue);
+    expect(find.text('1 unread'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.delete_outline_rounded).first);
+    await tester.pumpAndSettle();
+    expect(find.text('No notifications yet'), findsOneWidget);
+  });
+
+  testWidgets('notification settings persist toggles and custom timing', (
+    tester,
+  ) async {
+    final notifications = _TestNotificationRepository();
+    final scheduler = _TestNotificationScheduler(
+      permissionStatus: const NotificationPermissionStatus(
+        notificationsGranted: false,
+        exactAlarmsGranted: false,
+      ),
+    );
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      notificationRepository: notifications,
+      notificationScheduler: scheduler,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('navigation-4')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('profile-notifications-entry')),
+    );
+    await tester.tap(find.byKey(const ValueKey('profile-notifications-entry')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Reminder types'), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('notification-toggle-taskDeadline')),
+    );
+    await tester.pumpAndSettle();
+    expect(notifications.settings.taskRemindersEnabled, isFalse);
+
+    await tester.tap(
+      find.byKey(const ValueKey('notification-timing-upcomingLecture')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Custom timing').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, '45');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(notifications.settings.lectureReminderMinutes, 45);
+  });
+
+  testWidgets('notifications fit a small Arabic dark-mode screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await _pumpApp(
+      tester,
+      _MemorySettingsRepository(),
+      initialThemeMode: ThemeMode.dark,
+      initialLocale: const Locale('ar'),
+    );
+    await tester.tap(find.byKey(const ValueKey('home-notifications-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('الإشعارات'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 Future<void> _pumpApp(
@@ -999,6 +1106,8 @@ Future<void> _pumpApp(
   AuthenticationRepository? authenticationRepository,
   StudentProfileRepository? profileRepository,
   PlannerRepository? plannerRepository,
+  NotificationRepository? notificationRepository,
+  LocalNotificationScheduler? notificationScheduler,
 }) async {
   await tester.pumpWidget(
     SmartStudentPlannerApp(
@@ -1010,6 +1119,10 @@ Future<void> _pumpApp(
           authenticationRepository ?? _TestAuthenticationRepository(),
       profileRepository: profileRepository ?? _TestStudentProfileRepository(),
       plannerRepository: plannerRepository ?? _TestPlannerRepository(),
+      notificationRepository:
+          notificationRepository ?? _TestNotificationRepository(),
+      notificationScheduler:
+          notificationScheduler ?? _TestNotificationScheduler(),
     ),
   );
   await tester.pumpAndSettle();
@@ -1237,4 +1350,143 @@ class _EmptyStudentProfileRepository implements StudentProfileRepository {
   Future<void> delete(String userId) async {
     savedProfile = null;
   }
+}
+
+class _TestNotificationRepository implements NotificationRepository {
+  NotificationSettings settings = const NotificationSettings(
+    userId: 'test-user',
+  );
+  final List<AppNotification> history = [];
+  final _settingsController =
+      StreamController<NotificationSettings>.broadcast(sync: true);
+  final _historyController =
+      StreamController<List<AppNotification>>.broadcast(sync: true);
+
+  @override
+  Stream<NotificationSettings> watchSettings(String userId) => Stream.multi((c) {
+    c.add(settings);
+    final sub = _settingsController.stream.listen(c.add, onError: c.addError);
+    c.onCancel = sub.cancel;
+  });
+
+  @override
+  Future<void> saveSettings(NotificationSettings next) async {
+    settings = next;
+    _settingsController.add(settings);
+  }
+
+  @override
+  Stream<List<AppNotification>> watchHistory(String userId) => Stream.multi((
+    c,
+  ) {
+    c.add(List.unmodifiable(history));
+    final sub = _historyController.stream.listen(c.add, onError: c.addError);
+    c.onCancel = sub.cancel;
+  });
+
+  @override
+  Future<void> upsertNotification(AppNotification notification) async {
+    history.removeWhere((item) => item.id == notification.id);
+    history.insert(0, notification);
+    _historyController.add(List.unmodifiable(history));
+  }
+
+  @override
+  Future<void> markAsRead({
+    required String userId,
+    required String notificationId,
+  }) async {
+    final index = history.indexWhere((item) => item.id == notificationId);
+    if (index != -1) {
+      history[index] = history[index].copyWith(isRead: true);
+      _historyController.add(List.unmodifiable(history));
+    }
+  }
+
+  @override
+  Future<void> markAllAsRead(String userId) async {
+    for (var i = 0; i < history.length; i++) {
+      history[i] = history[i].copyWith(isRead: true);
+    }
+    _historyController.add(List.unmodifiable(history));
+  }
+
+  @override
+  Future<void> deleteNotification({
+    required String userId,
+    required String notificationId,
+  }) async {
+    history.removeWhere((item) => item.id == notificationId);
+    _historyController.add(List.unmodifiable(history));
+  }
+}
+
+class _TestNotificationScheduler implements LocalNotificationScheduler {
+  _TestNotificationScheduler({
+    this.permissionStatus = const NotificationPermissionStatus(
+      notificationsGranted: true,
+      exactAlarmsGranted: true,
+    ),
+  });
+
+  NotificationPermissionStatus permissionStatus;
+  final Map<int, DateTime> scheduled = {};
+
+  @override
+  Future<void> initialize({
+    void Function(String? payload)? onNotificationTap,
+  }) async {}
+
+  @override
+  Future<NotificationPermissionStatus> getPermissionStatus() async =>
+      permissionStatus;
+
+  @override
+  Future<NotificationPermissionStatus> requestPermissions() async {
+    permissionStatus = const NotificationPermissionStatus(
+      notificationsGranted: true,
+      exactAlarmsGranted: true,
+    );
+    return permissionStatus;
+  }
+
+  @override
+  Future<bool> requestExactAlarmsPermission() async => true;
+
+  @override
+  Future<bool> openSystemSettings() async => true;
+
+  @override
+  Future<void> schedule({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime scheduledAt,
+    required NotificationType type,
+    String? payload,
+  }) async {
+    scheduled[id] = scheduledAt;
+  }
+
+  @override
+  Future<void> showNow({
+    required int id,
+    required String title,
+    required String body,
+    required NotificationType type,
+    String? payload,
+  }) async {}
+
+  @override
+  Future<void> cancel(int id) async {
+    scheduled.remove(id);
+  }
+
+  @override
+  Future<void> cancelAll() async {
+    scheduled.clear();
+  }
+
+  @override
+  Future<List<int>> pendingIds() async => scheduled.keys.toList();
 }

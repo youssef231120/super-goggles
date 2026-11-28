@@ -11,6 +11,8 @@ import 'package:smart_student_planner/features/authentication/presentation/pages
 import 'package:smart_student_planner/features/authentication/presentation/pages/registration_page.dart';
 import 'package:smart_student_planner/features/authentication/presentation/pages/student_profile_setup_page.dart';
 import 'package:smart_student_planner/features/navigation/presentation/pages/app_shell.dart';
+import 'package:smart_student_planner/features/notifications/domain/repositories/local_notification_scheduler.dart';
+import 'package:smart_student_planner/features/notifications/domain/repositories/notification_repository.dart';
 import 'package:smart_student_planner/features/planner/domain/repositories/planner_repository.dart';
 import 'package:smart_student_planner/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:smart_student_planner/features/settings/domain/settings_repository.dart';
@@ -36,6 +38,8 @@ class AppFlowRouter extends StatefulWidget {
     required this.settingsRepository,
     required this.profileRepository,
     required this.plannerRepository,
+    required this.notificationRepository,
+    required this.notificationScheduler,
     required this.onboardingCompleted,
     super.key,
   });
@@ -43,6 +47,8 @@ class AppFlowRouter extends StatefulWidget {
   final SettingsRepository settingsRepository;
   final StudentProfileRepository profileRepository;
   final PlannerRepository plannerRepository;
+  final NotificationRepository notificationRepository;
+  final LocalNotificationScheduler notificationScheduler;
   final bool onboardingCompleted;
 
   @override
@@ -130,6 +136,8 @@ class _AppFlowRouterState extends State<AppFlowRouter> {
     _AppFlowRoute.home => AppShell(
       userProfile: _requiredProfile,
       plannerRepository: widget.plannerRepository,
+      notificationRepository: widget.notificationRepository,
+      notificationScheduler: widget.notificationScheduler,
       onEditProfile: () => _setRoute(_AppFlowRoute.profileEdit),
       onSaveProfile: _saveProfileSettings,
       onLogout: () => context.read<AuthenticationCubit>().logOut(),

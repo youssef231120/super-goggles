@@ -1638,6 +1638,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This file could not be read. Choose it again.'**
   String get plannerFileReadError;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsHistoryTab.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get notificationsHistoryTab;
+
+  /// No description provided for @notificationsSettingsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get notificationsSettingsTab;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get notificationsMarkRead;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for tasks, assignments, and upcoming lectures will appear here.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @notificationsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your notifications. Check your connection and try again.'**
+  String get notificationsLoadError;
+
+  /// No description provided for @notificationsSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save notification settings. Please try again.'**
+  String get notificationsSaveError;
+
+  /// No description provided for @notificationsPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off'**
+  String get notificationsPermissionTitle;
+
+  /// No description provided for @notificationsPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notification permission so study reminders can reach you on time.'**
+  String get notificationsPermissionBody;
+
+  /// No description provided for @notificationsPermissionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get notificationsPermissionAction;
+
+  /// No description provided for @notificationsExactAlarmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact reminder timing is off'**
+  String get notificationsExactAlarmTitle;
+
+  /// No description provided for @notificationsExactAlarmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow exact alarms so reminders arrive at the exact minute you choose.'**
+  String get notificationsExactAlarmBody;
+
+  /// No description provided for @notificationsExactAlarmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow exact timing'**
+  String get notificationsExactAlarmAction;
+
+  /// No description provided for @notificationsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'System settings'**
+  String get notificationsOpenSettings;
+
+  /// No description provided for @notificationsTypesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder types'**
+  String get notificationsTypesTitle;
+
+  /// No description provided for @notificationsTypesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which study events trigger reminders and how early to notify you.'**
+  String get notificationsTypesSubtitle;
+
+  /// No description provided for @notificationsTaskReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deadline reminders'**
+  String get notificationsTaskReminders;
+
+  /// No description provided for @notificationsAssignmentReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignment deadline reminders'**
+  String get notificationsAssignmentReminders;
+
+  /// No description provided for @notificationsLectureReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming lecture reminders'**
+  String get notificationsLectureReminders;
+
+  /// No description provided for @notificationsTimingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get notificationsTimingLabel;
+
+  /// No description provided for @notificationsTimingMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min before'**
+  String notificationsTimingMinutes(int minutes);
+
+  /// No description provided for @notificationsTimingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hr before'**
+  String notificationsTimingHours(int hours);
+
+  /// No description provided for @notificationsTimingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} day before'**
+  String notificationsTimingDays(int days);
+
+  /// No description provided for @notificationsCustomTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom timing'**
+  String get notificationsCustomTiming;
+
+  /// No description provided for @notificationsCustomMinutesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes before event (1–10080)'**
+  String get notificationsCustomMinutesLabel;
+
+  /// No description provided for @notificationsCustomMinutesInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 1 and 10080 minutes.'**
+  String get notificationsCustomMinutesInvalid;
+
+  /// No description provided for @notificationsScheduledSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} upcoming reminders scheduled'**
+  String notificationsScheduledSummary(int count);
+
+  /// No description provided for @notificationsSendTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test notification'**
+  String get notificationsSendTest;
+
+  /// No description provided for @notificationsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study reminder check'**
+  String get notificationsTestTitle;
+
+  /// No description provided for @notificationsTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are working on this device.'**
+  String get notificationsTestBody;
+
+  /// No description provided for @notificationsTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification sent.'**
+  String get notificationsTestSent;
+
+  /// No description provided for @notificationsTaskReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task due soon: {title}'**
+  String notificationsTaskReminderTitle(Object title);
+
+  /// No description provided for @notificationsAssignmentReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignment deadline: {title}'**
+  String notificationsAssignmentReminderTitle(Object title);
+
+  /// No description provided for @notificationsLectureReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming lecture: {title}'**
+  String notificationsLectureReminderTitle(Object title);
+
+  /// No description provided for @notificationsReminderTimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled for {time}'**
+  String notificationsReminderTimeBody(Object time);
+
+  /// No description provided for @notificationsUnreadBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String notificationsUnreadBadge(int count);
+
+  /// No description provided for @notificationsProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage study reminders and alert timing'**
+  String get notificationsProfileSubtitle;
 }
 
 class _AppLocalizationsDelegate

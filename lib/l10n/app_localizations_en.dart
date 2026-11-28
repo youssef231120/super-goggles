@@ -838,4 +838,150 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get plannerFileReadError =>
       'This file could not be read. Choose it again.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsHistoryTab => 'History';
+
+  @override
+  String get notificationsSettingsTab => 'Settings';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsMarkRead => 'Mark as read';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyBody =>
+      'Reminders for tasks, assignments, and upcoming lectures will appear here.';
+
+  @override
+  String get notificationsLoadError =>
+      'Couldn\'t load your notifications. Check your connection and try again.';
+
+  @override
+  String get notificationsSaveError =>
+      'Couldn\'t save notification settings. Please try again.';
+
+  @override
+  String get notificationsPermissionTitle => 'Notifications are turned off';
+
+  @override
+  String get notificationsPermissionBody =>
+      'Allow notification permission so study reminders can reach you on time.';
+
+  @override
+  String get notificationsPermissionAction => 'Allow notifications';
+
+  @override
+  String get notificationsExactAlarmTitle => 'Exact reminder timing is off';
+
+  @override
+  String get notificationsExactAlarmBody =>
+      'Allow exact alarms so reminders arrive at the exact minute you choose.';
+
+  @override
+  String get notificationsExactAlarmAction => 'Allow exact timing';
+
+  @override
+  String get notificationsOpenSettings => 'System settings';
+
+  @override
+  String get notificationsTypesTitle => 'Reminder types';
+
+  @override
+  String get notificationsTypesSubtitle =>
+      'Choose which study events trigger reminders and how early to notify you.';
+
+  @override
+  String get notificationsTaskReminders => 'Task deadline reminders';
+
+  @override
+  String get notificationsAssignmentReminders =>
+      'Assignment deadline reminders';
+
+  @override
+  String get notificationsLectureReminders => 'Upcoming lecture reminders';
+
+  @override
+  String get notificationsTimingLabel => 'Remind me';
+
+  @override
+  String notificationsTimingMinutes(int minutes) {
+    return '$minutes min before';
+  }
+
+  @override
+  String notificationsTimingHours(int hours) {
+    return '$hours hr before';
+  }
+
+  @override
+  String notificationsTimingDays(int days) {
+    return '$days day before';
+  }
+
+  @override
+  String get notificationsCustomTiming => 'Custom timing';
+
+  @override
+  String get notificationsCustomMinutesLabel =>
+      'Minutes before event (1–10080)';
+
+  @override
+  String get notificationsCustomMinutesInvalid =>
+      'Enter a number between 1 and 10080 minutes.';
+
+  @override
+  String notificationsScheduledSummary(int count) {
+    return '$count upcoming reminders scheduled';
+  }
+
+  @override
+  String get notificationsSendTest => 'Send test notification';
+
+  @override
+  String get notificationsTestTitle => 'Study reminder check';
+
+  @override
+  String get notificationsTestBody =>
+      'Notifications are working on this device.';
+
+  @override
+  String get notificationsTestSent => 'Test notification sent.';
+
+  @override
+  String notificationsTaskReminderTitle(Object title) {
+    return 'Task due soon: $title';
+  }
+
+  @override
+  String notificationsAssignmentReminderTitle(Object title) {
+    return 'Assignment deadline: $title';
+  }
+
+  @override
+  String notificationsLectureReminderTitle(Object title) {
+    return 'Upcoming lecture: $title';
+  }
+
+  @override
+  String notificationsReminderTimeBody(Object time) {
+    return 'Scheduled for $time';
+  }
+
+  @override
+  String notificationsUnreadBadge(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get notificationsProfileSubtitle =>
+      'Manage study reminders and alert timing';
 }

@@ -9,6 +9,8 @@ import 'package:smart_student_planner/features/home/presentation/widgets/app_hea
 import 'package:smart_student_planner/features/home/presentation/widgets/progress_card.dart';
 import 'package:smart_student_planner/features/home/presentation/widgets/quick_action_card.dart';
 import 'package:smart_student_planner/features/home/presentation/widgets/section_header.dart';
+import 'package:smart_student_planner/features/notifications/presentation/cubit/notification_cubit.dart';
+import 'package:smart_student_planner/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:smart_student_planner/features/planner/domain/entities/planner_item.dart';
 import 'package:smart_student_planner/features/planner/presentation/cubit/planner_cubit.dart';
 import 'package:smart_student_planner/features/planner/presentation/pages/planner_collection_page.dart';
@@ -86,6 +88,9 @@ class HomePage extends StatelessWidget {
             )
             .toList(growable: false);
         final locale = Localizations.localeOf(context).toLanguageTag();
+        final unreadNotifications = context.select<NotificationCubit, int>(
+          (cubit) => cubit.state.unreadCount,
+        );
 
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -102,7 +107,11 @@ class HomePage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppHeader(profile: profile),
+                      AppHeader(
+                        profile: profile,
+                        unreadNotificationsCount: unreadNotifications,
+                        onNotificationsTap: () => _openNotifications(context),
+                      ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         DateFormat.yMMMMEEEEd(locale).format(DateTime.now()),
@@ -380,6 +389,22 @@ class HomePage extends StatelessWidget {
     };
     await Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => page));
+  }
+
+  Future<void> _openNotifications(BuildContext context) async {
+    final notificationCubit = context.read<NotificationCubit>();
+    final plannerCubit = context.read<PlannerCubit>();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: notificationCubit),
+            BlocProvider.value(value: plannerCubit),
+          ],
+          child: const NotificationsPage(),
+        ),
+      ),
+    );
   }
 
   Widget _emptySection({

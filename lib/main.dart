@@ -21,6 +21,11 @@ import 'package:smart_student_planner/features/authentication/domain/usecases/si
 import 'package:smart_student_planner/features/authentication/domain/usecases/sign_out.dart';
 import 'package:smart_student_planner/features/authentication/presentation/cubit/authentication_cubit.dart';
 import 'package:smart_student_planner/features/navigation/presentation/pages/app_flow_router.dart';
+import 'package:smart_student_planner/features/notifications/data/datasources/firestore_notification_data_source.dart';
+import 'package:smart_student_planner/features/notifications/data/repositories/firestore_notification_repository.dart';
+import 'package:smart_student_planner/features/notifications/data/services/flutter_local_notification_scheduler.dart';
+import 'package:smart_student_planner/features/notifications/domain/repositories/local_notification_scheduler.dart';
+import 'package:smart_student_planner/features/notifications/domain/repositories/notification_repository.dart';
 import 'package:smart_student_planner/features/planner/data/datasources/firebase_planner_data_source.dart';
 import 'package:smart_student_planner/features/planner/data/repositories/firebase_planner_repository.dart';
 import 'package:smart_student_planner/features/planner/domain/repositories/planner_repository.dart';
@@ -64,6 +69,13 @@ Future<void> main() async {
       FirebaseAuth.instance,
     ),
   );
+  final notificationRepository = FirestoreNotificationRepository(
+    FirestoreNotificationDataSource(
+      FirebaseFirestore.instance,
+      FirebaseAuth.instance,
+    ),
+  );
+  final notificationScheduler = FlutterLocalNotificationScheduler();
 
   runApp(
     SmartStudentPlannerApp(
@@ -74,6 +86,8 @@ Future<void> main() async {
       authenticationRepository: authenticationRepository,
       profileRepository: profileRepository,
       plannerRepository: plannerRepository,
+      notificationRepository: notificationRepository,
+      notificationScheduler: notificationScheduler,
     ),
   );
 }
@@ -86,6 +100,8 @@ class SmartStudentPlannerApp extends StatelessWidget {
     required this.authenticationRepository,
     required this.profileRepository,
     required this.plannerRepository,
+    required this.notificationRepository,
+    required this.notificationScheduler,
     this.onboardingCompleted = false,
     super.key,
   });
@@ -97,6 +113,8 @@ class SmartStudentPlannerApp extends StatelessWidget {
   final AuthenticationRepository authenticationRepository;
   final StudentProfileRepository profileRepository;
   final PlannerRepository plannerRepository;
+  final NotificationRepository notificationRepository;
+  final LocalNotificationScheduler notificationScheduler;
 
   @override
   Widget build(BuildContext context) {
@@ -130,6 +148,8 @@ class SmartStudentPlannerApp extends StatelessWidget {
         settingsRepository: settingsRepository,
         profileRepository: profileRepository,
         plannerRepository: plannerRepository,
+        notificationRepository: notificationRepository,
+        notificationScheduler: notificationScheduler,
         onboardingCompleted: onboardingCompleted,
       ),
     );
@@ -141,12 +161,16 @@ class _PlannerAppView extends StatelessWidget {
     required this.settingsRepository,
     required this.profileRepository,
     required this.plannerRepository,
+    required this.notificationRepository,
+    required this.notificationScheduler,
     required this.onboardingCompleted,
   });
 
   final SettingsRepository settingsRepository;
   final StudentProfileRepository profileRepository;
   final PlannerRepository plannerRepository;
+  final NotificationRepository notificationRepository;
+  final LocalNotificationScheduler notificationScheduler;
   final bool onboardingCompleted;
 
   @override
@@ -174,6 +198,8 @@ class _PlannerAppView extends StatelessWidget {
                 settingsRepository: settingsRepository,
                 profileRepository: profileRepository,
                 plannerRepository: plannerRepository,
+                notificationRepository: notificationRepository,
+                notificationScheduler: notificationScheduler,
                 onboardingCompleted: onboardingCompleted,
               ),
             );

@@ -4,9 +4,16 @@ import 'package:smart_student_planner/features/authentication/domain/entities/st
 import 'package:smart_student_planner/l10n/app_localizations.dart';
 
 class AppHeader extends StatelessWidget {
-  const AppHeader({required this.profile, super.key});
+  const AppHeader({
+    required this.profile,
+    this.unreadNotificationsCount = 0,
+    this.onNotificationsTap,
+    super.key,
+  });
 
   final StudentProfile profile;
+  final int unreadNotificationsCount;
+  final VoidCallback? onNotificationsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -40,19 +47,56 @@ class AppHeader extends StatelessWidget {
         Column(
           children: [
             Semantics(
+              button: onNotificationsTap != null,
               label: l10n.notificationsLabel,
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: colors.outline),
-                ),
-                child: Icon(
-                  Icons.notifications_none_rounded,
-                  size: 21,
-                  color: colors.foreground,
+              child: InkWell(
+                key: const ValueKey('home-notifications-button'),
+                onTap: onNotificationsTap,
+                customBorder: const CircleBorder(),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: colors.outline),
+                      ),
+                      child: Icon(
+                        Icons.notifications_none_rounded,
+                        size: 21,
+                        color: colors.foreground,
+                      ),
+                    ),
+                    if (unreadNotificationsCount > 0)
+                      PositionedDirectional(
+                        top: -2,
+                        end: -2,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 1,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.error,
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                          ),
+                          child: Text(
+                            unreadNotificationsCount > 99
+                                ? '99+'
+                                : '$unreadNotificationsCount',
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.onError,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
