@@ -173,10 +173,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get focusEmptyTitle => 'ابدأ بتركيز';
 
   @override
-  String get focusEmptyBody =>
-      'مساحة هادئة لجلسات الدراسة المركّزة ستكون هنا قريبًا.';
-
-  @override
   String get profileHeading => 'مساحتك';
 
   @override

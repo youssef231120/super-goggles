@@ -175,10 +175,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusEmptyTitle => 'Find your flow';
 
   @override
-  String get focusEmptyBody =>
-      'A peaceful space for focused study sessions is coming soon.';
-
-  @override
   String get profileHeading => 'Your space';
 
   @override

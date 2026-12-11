@@ -410,12 +410,6 @@ abstract class AppLocalizations {
   /// **'Find your flow'**
   String get focusEmptyTitle;
 
-  /// No description provided for @focusEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A peaceful space for focused study sessions is coming soon.'**
-  String get focusEmptyBody;
-
   /// No description provided for @profileHeading.
   ///
   /// In en, this message translates to:
