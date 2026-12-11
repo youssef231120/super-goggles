@@ -55,6 +55,12 @@ class QuickActionCard extends StatelessWidget {
                       ?.copyWith(color: colors.foreground),
                 ),
               ),
+              const SizedBox(width: AppSpacing.xs),
+              Icon(
+                Icons.arrow_forward_rounded,
+                size: 16,
+                color: colors.foregroundMuted,
+              ),
             ],
           ),
         ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smart_student_planner/core/theme/app_design_system.dart';
+import 'package:smart_student_planner/core/widgets/app_page_header.dart';
 import 'package:smart_student_planner/features/authentication/presentation/cubit/authentication_cubit.dart';
 import 'package:smart_student_planner/features/authentication/presentation/cubit/authentication_state.dart';
 import 'package:smart_student_planner/features/authentication/presentation/widgets/authentication_button.dart';
@@ -46,20 +47,15 @@ class ProfilePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                l10n.profileHeading,
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(color: colors.foreground),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                l10n.profileDescription,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: colors.foregroundMuted),
+              AppPageHeader(
+                title: l10n.profileHeading,
+                subtitle: l10n.profileDescription,
+                icon: Icons.person_outline_rounded,
               ),
               const SizedBox(height: AppSpacing.xl),
               _ProfileIdentity(
                 name: profile.fullName,
+                email: profile.email,
                 editLabel: l10n.profileEditAction,
                 onEdit: onEdit,
               ),
@@ -113,11 +109,13 @@ class ProfilePage extends StatelessWidget {
 class _ProfileIdentity extends StatelessWidget {
   const _ProfileIdentity({
     required this.name,
+    required this.email,
     required this.editLabel,
     required this.onEdit,
   });
 
   final String name;
+  final String email;
   final String editLabel;
   final VoidCallback onEdit;
 
@@ -139,21 +137,42 @@ class _ProfileIdentity extends StatelessWidget {
             width: 58,
             height: 58,
             decoration: BoxDecoration(
-              color: colors.primarySoft,
-              borderRadius: BorderRadius.circular(AppRadius.md),
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: [colors.heroStart, colors.heroEnd],
+              ),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Icon(
               Icons.person_outline_rounded,
               size: 30,
-              color: Theme.of(context).colorScheme.primary,
+              color: colors.onHero,
             ),
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Text(
-              name,
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(color: colors.foreground),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: colors.foreground,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  email,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: colors.foregroundMuted),
+                ),
+              ],
             ),
           ),
           IconButton(

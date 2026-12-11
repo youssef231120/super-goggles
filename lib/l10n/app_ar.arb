@@ -37,6 +37,118 @@
   "quickCalendar": "التقويم",
   "quickFocus": "التركيز",
   "quickNotes": "ملاحظات",
+  "quickAssistant": "مساعد الدراسة الذكي",
+  "quickLearning": "بطاقات واختبارات",
+  "assistantTitle": "مساعد الدراسة الذكي",
+  "assistantDescription": "اسأل عن مادة دراسية أو احفظ ملخصات موادك هنا.",
+  "assistantNewConversation": "بدء محادثة",
+  "assistantSelectSubject": "اختر مادة",
+  "assistantHistory": "سجل المحادثات",
+  "assistantEmptyHistory": "ستظهر محادثاتك المحفوظة هنا.",
+  "assistantChooseSubject": "أضف مادة قبل بدء المحادثة.",
+  "assistantTypeMessage": "اكتب سؤالًا دراسيًا",
+  "assistantAsk": "إرسال السؤال",
+  "assistantSummarize": "تلخيص ملف PDF",
+  "assistantGenerateQuestions": "إنشاء أسئلة تدريبية",
+  "assistantPracticePrompt": "أنشئ اختبارًا تدريبيًا قصيرًا من ملف PDF، مع خيارات متعددة وتحديد الإجابات الصحيحة وشرح موجز لكل إجابة.",
+  "assistantSelectMaterial": "اختر مادة دراسية",
+  "assistantNoMaterials": "لا توجد مواد دراسية مطابقة.",
+  "assistantNoMessages": "ابدأ المحادثة بطرح سؤال.",
+  "assistantError": "تعذر الحصول على رد. تحقق من اتصالك وحاول مرة أخرى.",
+  "assistantUnsupportedMaterial": "يدعم الذكاء الاصطناعي حاليًا ملفات PDF فقط.",
+  "assistantPermissionError": "لا يملك حسابك صلاحية الوصول إلى هذه المادة أو الملف.",
+  "assistantRateLimit": "وصلت إلى حد طلبات الذكاء الاصطناعي اليومي. حاول غدًا.",
+  "assistantInvalidResponse": "تعذر التحقق من رد الذكاء الاصطناعي. حاول مرة أخرى.",
+  "assistantDeleteConversation": "حذف المحادثة؟",
+  "assistantDeleteConfirmation": "سيتم حذف هذه المحادثة ورسائلها نهائيًا.",
+  "flashcardsTitle": "البطاقات التعليمية",
+  "quizzesTitle": "الاختبارات",
+  "studySubject": "المادة",
+  "allSubjects": "كل المواد",
+  "flashcardAdd": "إنشاء بطاقة",
+  "flashcardQuestion": "السؤال",
+  "flashcardAnswer": "الإجابة",
+  "flashcardKnown": "أتقنتها",
+  "flashcardNeedsReview": "تحتاج مراجعة",
+  "flashcardProgress": "أتقنت {known} من أصل {total} بطاقة",
+  "@flashcardProgress": {
+    "placeholders": {
+      "known": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "flashcardEmpty": "لا توجد بطاقات بعد. أنشئ بطاقات أو ولّدها من ملف PDF.",
+  "flashcardStartReview": "ابدأ المراجعة",
+  "flashcardTapToFlip": "اضغط على البطاقة لإظهار الإجابة.",
+  "flashcardPrevious": "السابق",
+  "flashcardNext": "التالي",
+  "flashcardGenerate": "إنشاء من PDF",
+  "flashcardGenerated": "تم إنشاء وحفظ {count} بطاقة.",
+  "@flashcardGenerated": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "aiGenerationError": "تعذر الإنشاء بالذكاء الاصطناعي. تحقق من أن الملف PDF مدعوم وحاول مجددًا.",
+  "studySaveError": "تعذر حفظ التغيير. تحقق من اتصالك وحاول مجددًا.",
+  "quizAdd": "إنشاء اختبار",
+  "quizGenerate": "إنشاء اختبار من PDF",
+  "quizEmpty": "لا توجد اختبارات بعد. أنشئ اختبارًا أو ولّده من ملف PDF.",
+  "quizTitle": "عنوان الاختبار",
+  "quizQuestion": "السؤال",
+  "quizOptionNumber": "الخيار {number}",
+  "@quizOptionNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
+  "quizCorrectOption": "الإجابة الصحيحة",
+  "quizExplanation": "التوضيح (اختياري)",
+  "quizCheckAnswer": "تحقق من الإجابة",
+  "quizStart": "ابدأ الاختبار",
+  "quizNext": "السؤال التالي",
+  "quizFinish": "إنهاء الاختبار",
+  "quizScore": "النتيجة: {score} من {total}",
+  "@quizScore": {
+    "placeholders": {
+      "score": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizCorrect": "إجابة صحيحة",
+  "quizIncorrect": "إجابة غير صحيحة",
+  "quizQuestionProgress": "السؤال {current} من {total}",
+  "@quizQuestionProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizQuestionCount": "{count} أسئلة",
+  "@quizQuestionCount": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "quizLastScore": "آخر نتيجة: {score}/{total} · {attempts} محاولات",
+  "@quizLastScore": {
+    "placeholders": {
+      "score": {"type": "int"},
+      "total": {"type": "int"},
+      "attempts": {"type": "int"}
+    }
+  },
+  "quizAddQuestion": "إضافة سؤال",
+  "quizQuestionNumber": "السؤال {number}",
+  "@quizQuestionNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
+  "quizYourAnswer": "إجابتك",
+  "quizCorrectAnswer": "الإجابة الصحيحة",
+  "quizNoAnswer": "لم تتم الإجابة",
+  "quizSubjectPerformance": "أداء المادة: {score} إجابة صحيحة من {total} سؤالًا عبر {attempts} محاولة",
+  "@quizSubjectPerformance": {
+    "placeholders": {
+      "score": {"type": "int"},
+      "total": {"type": "int"},
+      "attempts": {"type": "int"}
+    }
+  },
+  "backToStudyTools": "العودة لأدوات الدراسة",
   "todayTasks": "مهام اليوم",
   "seeAll": "عرض الكل",
   "priorityHigh": "عالية",
@@ -92,6 +204,57 @@
       "name": {}
     }
   },
+  "homeGreetingMorning": "صباح الخير، {name}",
+  "@homeGreetingMorning": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "homeGreetingAfternoon": "مساء الخير، {name}",
+  "@homeGreetingAfternoon": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "homeGreetingEvening": "مساء النور، {name}",
+  "@homeGreetingEvening": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "homeTodayProgressLabel": "إنجاز اليوم",
+  "homeNextUp": "التالي",
+  "homeNoUpcoming": "لا توجد مواعيد قادمة",
+  "homeStartsIn": "يبدأ بعد {duration}",
+  "@homeStartsIn": {
+    "placeholders": {
+      "duration": {}
+    }
+  },
+  "homeOverdueTask": "لديك مهمة واحدة متأخرة",
+  "homeOverdueTasks": "المهام المتأخرة: {count}",
+  "@homeOverdueTasks": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "@homeOverdueTasks": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "homeAgenda": "جدولك",
+  "homeDueOverdue": "متأخرة",
+  "homeDueToday": "مستحقة اليوم",
+  "homeDueTomorrow": "مستحقة غدًا",
+  "homeDueInDays": "مستحقة خلال {days} أيام",
+  "@homeDueInDays": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "homeTaskCompleted": "تم تحديد المهمة كمكتملة",
+  "undoAction": "تراجع",
   "splashTagline": "فسحة لما يستحق اهتمامك.",
   "onboardingSkip": "تخطي",
   "onboardingBack": "السابق",
@@ -216,6 +379,7 @@
   "taskFilterOpen": "غير مكتملة",
   "taskFilterCompleted": "مكتملة",
   "taskFilterPriority": "كل الأولويات",
+  "taskSortBy": "ترتيب المهام حسب",
   "plannerSearch": "بحث",
   "plannerNoResults": "لا توجد مهام تطابق البحث أو عوامل التصفية.",
   "plannerLoadError": "تعذّر تحميل عناصر مخططك. تحقق من اتصالك وحاول مجددًا.",
@@ -397,5 +561,55 @@
         }
       }
     },
-    "notificationsProfileSubtitle": "إدارة تذكيرات الدراسة وتوقيت التنبيهات"
+    "notificationsProfileSubtitle": "إدارة تذكيرات الدراسة وتوقيت التنبيهات",
+    "focusSubtitle": "حافظ على تركيزك عبر جلسات دراسة مؤقتة.",
+    "focusStart": "ابدأ",
+    "focusPause": "إيقاف مؤقت",
+    "focusResume": "استئناف",
+    "focusReset": "إعادة ضبط",
+    "focusStartAnother": "جلسة جديدة",
+    "focusStatusReady": "جاهز للتركيز",
+    "focusStatusRunning": "قيد التركيز",
+    "focusStatusPaused": "متوقف مؤقتًا",
+    "focusStatusCompleted": "اكتملت الجلسة",
+    "focusCompletedTitle": "انتهى المؤقت!",
+    "focusCompletedBody": "أحسنت! خذ استراحة قصيرة أو ابدأ جلسة تركيز أخرى.",
+    "focusDurationTitle": "مدة الجلسة",
+    "focusDurationMinutes": "{minutes} دقيقة",
+    "@focusDurationMinutes": {
+      "placeholders": {
+        "minutes": {
+          "type": "int"
+        }
+      }
+    },
+    "focusCustomDuration": "مخصص",
+    "focusCustomMinutesLabel": "دقائق التركيز (١–١٨٠)",
+    "focusCustomMinutesInvalid": "أدخل رقمًا بين ١ و١٨٠ دقيقة.",
+    "focusResetToChangeDuration": "أعد ضبط المؤقت لتغيير مدة الجلسة.",
+    "focusSessionsCompleted": "{count} مكتملة",
+    "@focusSessionsCompleted": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "focusTaskLabel": "مهمة التركيز (اختياري)",
+    "focusNoTaskSelected": "بدون مهمة محددة",
+    "focusNoTasksHint": "ستظهر المهام المفتوحة من مخططك هنا لتتمكن من التركيز عليها.",
+    "noteAdd": "إضافة ملاحظة",
+    "noteEdit": "تعديل الملاحظة",
+    "noteDeleteTitle": "حذف الملاحظة؟",
+    "noteTitleLabel": "العنوان",
+    "noteContentLabel": "المحتوى",
+    "noteTitleRequired": "أدخل عنوان الملاحظة.",
+    "noteContentRequired": "أدخل محتوى الملاحظة.",
+    "noteSaved": "تم حفظ الملاحظة.",
+    "noteDeleted": "تم حذف الملاحظة.",
+    "notesSearch": "بحث في الملاحظات",
+    "notesNoResults": "لا توجد ملاحظات تطابق بحثك.",
+    "notesLoadError": "تعذّر تحميل ملاحظاتك. تحقق من اتصالك وحاول مجددًا.",
+    "notesSaveError": "تعذّر حفظ هذه الملاحظة. يرجى المحاولة مرة أخرى.",
+    "notesDeleteError": "تعذّر حذف هذه الملاحظة. يرجى المحاولة مرة أخرى."
 }

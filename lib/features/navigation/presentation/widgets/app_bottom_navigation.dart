@@ -107,9 +107,7 @@ class _NavigationItem extends StatelessWidget {
       child: Tooltip(
         message: label,
         child: Material(
-          color: selected
-              ? Theme.of(context).colorScheme.primary
-              : Colors.transparent,
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadius.md),
           child: InkWell(
             onTap: onTap,
@@ -117,23 +115,29 @@ class _NavigationItem extends StatelessWidget {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
-              height: 58,
-              padding: const EdgeInsets.symmetric(horizontal: 2),
+              height: 62,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                color: selected
+                    ? Theme.of(context).colorScheme.primary
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+              ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
                     selected ? selectedIcon : unselectedIcon,
-                    size: 20,
+                    size: 22,
                     color: foreground,
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 4),
                   Text(
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontSize: 10,
+                      fontSize: 11,
                       height: 1.15,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                       color: foreground,

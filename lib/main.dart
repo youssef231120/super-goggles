@@ -6,6 +6,7 @@ import 'package:smart_student_planner/core/theme/app_theme.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:smart_student_planner/features/authentication/data/datasources/firebase_authentication_data_source.dart';
 import 'package:smart_student_planner/features/authentication/data/datasources/firestore_student_profile_data_source.dart';
@@ -20,7 +21,17 @@ import 'package:smart_student_planner/features/authentication/domain/usecases/re
 import 'package:smart_student_planner/features/authentication/domain/usecases/sign_in.dart';
 import 'package:smart_student_planner/features/authentication/domain/usecases/sign_out.dart';
 import 'package:smart_student_planner/features/authentication/presentation/cubit/authentication_cubit.dart';
+import 'package:smart_student_planner/core/ai/ai_study_service.dart';
+import 'package:smart_student_planner/features/assistant/data/datasources/firestore_assistant_data_source.dart';
+import 'package:smart_student_planner/features/assistant/data/repositories/firestore_assistant_repository.dart';
+import 'package:smart_student_planner/features/assistant/domain/repositories/assistant_repository.dart';
+import 'package:smart_student_planner/features/flashcards/data/datasources/firestore_flashcards_data_source.dart';
+import 'package:smart_student_planner/features/flashcards/data/repositories/firestore_flashcards_repository.dart';
+import 'package:smart_student_planner/features/flashcards/domain/repositories/flashcards_repository.dart';
 import 'package:smart_student_planner/features/navigation/presentation/pages/app_flow_router.dart';
+import 'package:smart_student_planner/features/notes/data/datasources/firestore_notes_data_source.dart';
+import 'package:smart_student_planner/features/notes/data/repositories/firestore_notes_repository.dart';
+import 'package:smart_student_planner/features/notes/domain/repositories/notes_repository.dart';
 import 'package:smart_student_planner/features/notifications/data/datasources/firestore_notification_data_source.dart';
 import 'package:smart_student_planner/features/notifications/data/repositories/firestore_notification_repository.dart';
 import 'package:smart_student_planner/features/notifications/data/services/flutter_local_notification_scheduler.dart';
@@ -29,6 +40,9 @@ import 'package:smart_student_planner/features/notifications/domain/repositories
 import 'package:smart_student_planner/features/planner/data/datasources/firebase_planner_data_source.dart';
 import 'package:smart_student_planner/features/planner/data/repositories/firebase_planner_repository.dart';
 import 'package:smart_student_planner/features/planner/domain/repositories/planner_repository.dart';
+import 'package:smart_student_planner/features/quizzes/data/datasources/firestore_quizzes_data_source.dart';
+import 'package:smart_student_planner/features/quizzes/data/repositories/firestore_quizzes_repository.dart';
+import 'package:smart_student_planner/features/quizzes/domain/repositories/quizzes_repository.dart';
 import 'package:smart_student_planner/features/settings/data/local_settings_repository.dart';
 import 'package:smart_student_planner/features/settings/domain/settings_repository.dart';
 import 'package:smart_student_planner/features/settings/presentation/cubit/language_cubit.dart';
@@ -75,6 +89,34 @@ Future<void> main() async {
       FirebaseAuth.instance,
     ),
   );
+  final notesRepository = FirestoreNotesRepository(
+    FirestoreNotesDataSource(
+      FirebaseFirestore.instance,
+      FirebaseAuth.instance,
+    ),
+  );
+  final aiStudyService = AiStudyService(FirebaseFunctions.instance);
+  final assistantRepository = FirestoreAssistantRepository(
+    dataSource: FirestoreAssistantDataSource(
+      FirebaseFirestore.instance,
+      FirebaseAuth.instance,
+    ),
+    aiStudyService: aiStudyService,
+  );
+  final flashcardsRepository = FirestoreFlashcardsRepository(
+    dataSource: FirestoreFlashcardsDataSource(
+      FirebaseFirestore.instance,
+      FirebaseAuth.instance,
+    ),
+    aiStudyService: aiStudyService,
+  );
+  final quizzesRepository = FirestoreQuizzesRepository(
+    dataSource: FirestoreQuizzesDataSource(
+      FirebaseFirestore.instance,
+      FirebaseAuth.instance,
+    ),
+    aiStudyService: aiStudyService,
+  );
   final notificationScheduler = FlutterLocalNotificationScheduler();
 
   runApp(
@@ -86,6 +128,10 @@ Future<void> main() async {
       authenticationRepository: authenticationRepository,
       profileRepository: profileRepository,
       plannerRepository: plannerRepository,
+      notesRepository: notesRepository,
+      assistantRepository: assistantRepository,
+      flashcardsRepository: flashcardsRepository,
+      quizzesRepository: quizzesRepository,
       notificationRepository: notificationRepository,
       notificationScheduler: notificationScheduler,
     ),
@@ -100,6 +146,10 @@ class SmartStudentPlannerApp extends StatelessWidget {
     required this.authenticationRepository,
     required this.profileRepository,
     required this.plannerRepository,
+    required this.notesRepository,
+    this.assistantRepository,
+    this.flashcardsRepository,
+    this.quizzesRepository,
     required this.notificationRepository,
     required this.notificationScheduler,
     this.onboardingCompleted = false,
@@ -113,6 +163,10 @@ class SmartStudentPlannerApp extends StatelessWidget {
   final AuthenticationRepository authenticationRepository;
   final StudentProfileRepository profileRepository;
   final PlannerRepository plannerRepository;
+  final NotesRepository notesRepository;
+  final AssistantRepository? assistantRepository;
+  final FlashcardsRepository? flashcardsRepository;
+  final QuizzesRepository? quizzesRepository;
   final NotificationRepository notificationRepository;
   final LocalNotificationScheduler notificationScheduler;
 
@@ -148,6 +202,10 @@ class SmartStudentPlannerApp extends StatelessWidget {
         settingsRepository: settingsRepository,
         profileRepository: profileRepository,
         plannerRepository: plannerRepository,
+        notesRepository: notesRepository,
+        assistantRepository: assistantRepository,
+        flashcardsRepository: flashcardsRepository,
+        quizzesRepository: quizzesRepository,
         notificationRepository: notificationRepository,
         notificationScheduler: notificationScheduler,
         onboardingCompleted: onboardingCompleted,
@@ -161,6 +219,10 @@ class _PlannerAppView extends StatelessWidget {
     required this.settingsRepository,
     required this.profileRepository,
     required this.plannerRepository,
+    required this.notesRepository,
+    this.assistantRepository,
+    this.flashcardsRepository,
+    this.quizzesRepository,
     required this.notificationRepository,
     required this.notificationScheduler,
     required this.onboardingCompleted,
@@ -169,6 +231,10 @@ class _PlannerAppView extends StatelessWidget {
   final SettingsRepository settingsRepository;
   final StudentProfileRepository profileRepository;
   final PlannerRepository plannerRepository;
+  final NotesRepository notesRepository;
+  final AssistantRepository? assistantRepository;
+  final FlashcardsRepository? flashcardsRepository;
+  final QuizzesRepository? quizzesRepository;
   final NotificationRepository notificationRepository;
   final LocalNotificationScheduler notificationScheduler;
   final bool onboardingCompleted;
@@ -198,6 +264,10 @@ class _PlannerAppView extends StatelessWidget {
                 settingsRepository: settingsRepository,
                 profileRepository: profileRepository,
                 plannerRepository: plannerRepository,
+                notesRepository: notesRepository,
+                assistantRepository: assistantRepository,
+                flashcardsRepository: flashcardsRepository,
+                quizzesRepository: quizzesRepository,
                 notificationRepository: notificationRepository,
                 notificationScheduler: notificationScheduler,
                 onboardingCompleted: onboardingCompleted,

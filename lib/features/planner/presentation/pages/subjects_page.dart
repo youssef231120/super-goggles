@@ -43,55 +43,141 @@ class SubjectsPage extends StatelessWidget {
                   : ListView(
                       padding: const EdgeInsets.all(AppSpacing.lg),
                       children: [
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: FilledButton.icon(
-                            onPressed: () => _editSubject(context),
-                            icon: const Icon(Icons.add_rounded),
-                            label: Text(l10n.subjectAdd),
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.md),
                         for (final subject in subjects)
-                          Card(
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: Color(
-                                  subject.colorValue ?? 0xff173d32,
-                                ),
-                              ),
-                              title: Text(subject.title),
-                              subtitle: Text(
-                                l10n.subjectRelatedCount(
-                                  state.items
-                                      .where(
-                                        (item) =>
-                                            item.subjectId == subject.id &&
-                                            item.kind != PlannerKind.subject,
-                                      )
-                                      .length,
-                                ),
-                              ),
-                              trailing: PopupMenuButton<String>(
-                                onSelected: (value) {
-                                  if (value == 'edit') {
-                                    _editSubject(context, subject);
-                                  } else if (value == 'delete') {
-                                    _deleteSubject(context, subject);
-                                  }
-                                },
-                                itemBuilder: (context) => [
-                                  PopupMenuItem(
-                                    value: 'edit',
-                                    child: Text(l10n.editAction),
+                          Builder(
+                            builder: (context) {
+                              final relatedItems = state.items
+                                  .where(
+                                    (item) =>
+                                        item.subjectId == subject.id &&
+                                        item.kind != PlannerKind.subject,
+                                  )
+                                  .toList(growable: false);
+                              final relatedTasks = relatedItems
+                                  .where(
+                                    (item) =>
+                                        item.kind == PlannerKind.task ||
+                                        item.kind == PlannerKind.assignment,
+                                  )
+                                  .toList(growable: false);
+                              final completedTasks = relatedTasks
+                                  .where((item) => item.isCompleted)
+                                  .length;
+                              final subjectColor = Color(
+                                subject.colorValue ?? 0xff173d32,
+                              );
+
+                              return Card(
+                                clipBehavior: Clip.antiAlias,
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                    AppSpacing.sm,
+                                    AppSpacing.xs,
+                                    AppSpacing.xs,
+                                    AppSpacing.xs,
                                   ),
-                                  PopupMenuItem(
-                                    value: 'delete',
-                                    child: Text(l10n.deleteAction),
+                                  child: ListTile(
+                                    isThreeLine: relatedTasks.isNotEmpty,
+                                    leading: Container(
+                                      width: 48,
+                                      height: 48,
+                                      decoration: BoxDecoration(
+                                        color: subjectColor.withValues(
+                                          alpha: 0.14,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.sm,
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        Icons.menu_book_rounded,
+                                        color: subjectColor,
+                                      ),
+                                    ),
+                                    title: Text(
+                                      subject.title,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
+                                    ),
+                                    subtitle: Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: AppSpacing.xxs,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            l10n.subjectRelatedCount(
+                                              relatedItems.length,
+                                            ),
+                                          ),
+                                          if (relatedTasks.isNotEmpty) ...[
+                                            const SizedBox(
+                                              height: AppSpacing.xs,
+                                            ),
+                                            Semantics(
+                                              label: l10n.tasksCompleted,
+                                              value: l10n.tasksCompletedCount(
+                                                '$completedTasks',
+                                                '${relatedTasks.length}',
+                                              ),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                      AppRadius.pill,
+                                                    ),
+                                                child: LinearProgressIndicator(
+                                                  value:
+                                                      completedTasks /
+                                                      relatedTasks.length,
+                                                  minHeight: 5,
+                                                  color: subjectColor,
+                                                  backgroundColor: context
+                                                      .appColors
+                                                      .surfaceMuted,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: AppSpacing.xxs,
+                                            ),
+                                            Text(
+                                              '${l10n.tasksCompleted}: '
+                                              '${l10n.tasksCompletedCount('$completedTasks', '${relatedTasks.length}')}',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall,
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
+                                    trailing: PopupMenuButton<String>(
+                                      tooltip: l10n.editAction,
+                                      onSelected: (value) {
+                                        if (value == 'edit') {
+                                          _editSubject(context, subject);
+                                        } else if (value == 'delete') {
+                                          _deleteSubject(context, subject);
+                                        }
+                                      },
+                                      itemBuilder: (context) => [
+                                        PopupMenuItem(
+                                          value: 'edit',
+                                          child: Text(l10n.editAction),
+                                        ),
+                                        PopupMenuItem(
+                                          value: 'delete',
+                                          child: Text(l10n.deleteAction),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ],
-                              ),
-                            ),
+                                ),
+                              );
+                            },
                           ),
                       ],
                     ),

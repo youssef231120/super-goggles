@@ -19,8 +19,13 @@ service cloud.firestore {
                               'appointments',
                               'subjects',
                               'study_materials',
+                              'notes',
                               'notifications',
-                              'notification_settings'
+                              'notification_settings',
+                              'assistant_conversations',
+                              'flashcards',
+                              'quizzes',
+                              'quiz_attempts'
                             ];
         allow create, update: if owns(userId)
                               && collection in [
@@ -30,10 +35,32 @@ service cloud.firestore {
                                 'appointments',
                                 'subjects',
                                 'study_materials',
+                                'notes',
                                 'notifications',
-                                'notification_settings'
+                                'notification_settings',
+                                'assistant_conversations',
+                                'flashcards',
+                                'quizzes',
+                                'quiz_attempts'
                               ]
                               && request.resource.data.userId == userId;
+      }
+
+      match /assistant_conversations/{conversationId}/messages/{messageId} {
+        function ownsConversation() {
+          let conversationPath =
+            /databases/$(database)/documents/users/$(userId)/assistant_conversations/$(conversationId);
+          return owns(userId)
+              && exists(conversationPath)
+              && get(conversationPath).data.userId == userId;
+        }
+
+        allow read, delete: if ownsConversation();
+        allow create, update: if ownsConversation()
+                              && request.resource.data.userId == userId
+                              && request.resource.data.role in ['user', 'assistant']
+                              && request.resource.data.content is string
+                              && request.resource.data.content.size() <= 30000;
       }
     }
   }

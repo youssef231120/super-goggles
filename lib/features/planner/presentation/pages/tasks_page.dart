@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:smart_student_planner/core/theme/app_design_system.dart';
+import 'package:smart_student_planner/core/widgets/app_page_header.dart';
 import 'package:smart_student_planner/core/widgets/empty_state.dart';
 import 'package:smart_student_planner/features/planner/domain/entities/planner_item.dart';
 import 'package:smart_student_planner/features/planner/presentation/cubit/planner_cubit.dart';
@@ -18,10 +19,13 @@ class TasksPage extends StatefulWidget {
   State<TasksPage> createState() => _TasksPageState();
 }
 
+enum _TaskSortOrder { dueDate, priority, title }
+
 class _TasksPageState extends State<TasksPage> {
   final _searchController = TextEditingController();
   String _statusFilter = 'all';
   PlannerPriority? _priorityFilter;
+  _TaskSortOrder _sortOrder = _TaskSortOrder.dueDate;
 
   @override
   void initState() {
@@ -45,17 +49,21 @@ class _TasksPageState extends State<TasksPage> {
     final colors = context.appColors;
     return BlocBuilder<PlannerCubit, PlannerState>(
       builder: (context, state) {
-        final tasks = state.items
-            .where((item) => item.kind == PlannerKind.task)
-            .where((item) => _matches(item, _searchController.text))
-            .where(
-              (item) => _statusFilter == 'all' || item.status == _statusFilter,
-            )
-            .where(
-              (item) =>
-                  _priorityFilter == null || item.priority == _priorityFilter,
-            )
-            .toList(growable: false);
+        final tasks =
+            state.items
+                .where((item) => item.kind == PlannerKind.task)
+                .where((item) => _matches(item, _searchController.text))
+                .where(
+                  (item) =>
+                      _statusFilter == 'all' || item.status == _statusFilter,
+                )
+                .where(
+                  (item) =>
+                      _priorityFilter == null ||
+                      item.priority == _priorityFilter,
+                )
+                .toList()
+              ..sort(_compareTasks);
         final allTasks = state.items
             .where((item) => item.kind == PlannerKind.task)
             .toList(growable: false);
@@ -77,59 +85,61 @@ class _TasksPageState extends State<TasksPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.navTasks,
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(color: colors.foreground),
-                        ),
-                      ),
-                      PopupMenuButton<PlannerKind>(
-                        tooltip: l10n.plannerCollections,
-                        onSelected: (kind) => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => BlocProvider.value(
-                              value: context.read<PlannerCubit>(),
-                              child: PlannerCollectionPage(kind: kind),
+                  AppPageHeader(
+                    title: l10n.navTasks,
+                    icon: Icons.checklist_rounded,
+                    action: FilledButton.icon(
+                      onPressed: () => _editTask(context),
+                      icon: const Icon(Icons.add_rounded),
+                      label: Text(l10n.taskAdd),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Wrap(
+                      spacing: AppSpacing.xs,
+                      children: [
+                        PopupMenuButton<PlannerKind>(
+                          tooltip: l10n.plannerCollections,
+                          onSelected: (kind) => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => BlocProvider.value(
+                                value: context.read<PlannerCubit>(),
+                                child: PlannerCollectionPage(kind: kind),
+                              ),
                             ),
                           ),
+                          itemBuilder: (_) => [
+                            PopupMenuItem(
+                              value: PlannerKind.lecture,
+                              child: Text(l10n.lecturesTitle),
+                            ),
+                            PopupMenuItem(
+                              value: PlannerKind.assignment,
+                              child: Text(l10n.assignmentsTitle),
+                            ),
+                            PopupMenuItem(
+                              value: PlannerKind.studyMaterial,
+                              child: Text(l10n.materialsTitle),
+                            ),
+                          ],
+                          icon: const Icon(Icons.folder_open_rounded),
                         ),
-                        itemBuilder: (_) => [
-                          PopupMenuItem(
-                            value: PlannerKind.lecture,
-                            child: Text(l10n.lecturesTitle),
-                          ),
-                          PopupMenuItem(
-                            value: PlannerKind.assignment,
-                            child: Text(l10n.assignmentsTitle),
-                          ),
-                          PopupMenuItem(
-                            value: PlannerKind.studyMaterial,
-                            child: Text(l10n.materialsTitle),
-                          ),
-                        ],
-                        icon: const Icon(Icons.more_horiz_rounded),
-                      ),
-                      IconButton(
-                        tooltip: l10n.subjectsTitle,
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => BlocProvider.value(
-                              value: context.read<PlannerCubit>(),
-                              child: const SubjectsPage(),
+                        IconButton(
+                          tooltip: l10n.subjectsTitle,
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => BlocProvider.value(
+                                value: context.read<PlannerCubit>(),
+                                child: const SubjectsPage(),
+                              ),
                             ),
                           ),
+                          icon: const Icon(Icons.menu_book_rounded),
                         ),
-                        icon: const Icon(Icons.menu_book_rounded),
-                      ),
-                      FilledButton.icon(
-                        onPressed: () => _editTask(context),
-                        icon: const Icon(Icons.add_rounded),
-                        label: Text(l10n.taskAdd),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   TextField(
@@ -154,43 +164,93 @@ class _TasksPageState extends State<TasksPage> {
                     spacing: AppSpacing.sm,
                     runSpacing: AppSpacing.xs,
                     children: [
-                      DropdownButton<String>(
-                        value: _statusFilter,
-                        underline: const SizedBox.shrink(),
-                        items: [
-                          DropdownMenuItem(
-                            value: 'all',
-                            child: Text(l10n.taskFilterAll),
-                          ),
-                          DropdownMenuItem(
-                            value: 'open',
-                            child: Text(l10n.taskFilterOpen),
-                          ),
-                          DropdownMenuItem(
-                            value: 'completed',
-                            child: Text(l10n.taskFilterCompleted),
-                          ),
-                        ],
-                        onChanged: (value) =>
-                            setState(() => _statusFilter = value ?? 'all'),
+                      ChoiceChip(
+                        label: Text(l10n.taskFilterAll),
+                        selected: _statusFilter == 'all',
+                        onSelected: (_) =>
+                            setState(() => _statusFilter = 'all'),
                       ),
-                      DropdownButton<PlannerPriority?>(
-                        value: _priorityFilter,
-                        underline: const SizedBox.shrink(),
-                        items: [
-                          DropdownMenuItem(
-                            value: null,
-                            child: Text(l10n.taskFilterPriority),
-                          ),
-                          ...PlannerPriority.values.map(
-                            (priority) => DropdownMenuItem(
-                              value: priority,
-                              child: Text(_priorityLabel(l10n, priority)),
+                      ChoiceChip(
+                        label: Text(l10n.taskFilterOpen),
+                        selected: _statusFilter == 'open',
+                        onSelected: (_) =>
+                            setState(() => _statusFilter = 'open'),
+                      ),
+                      ChoiceChip(
+                        label: Text(l10n.taskFilterCompleted),
+                        selected: _statusFilter == 'completed',
+                        onSelected: (_) =>
+                            setState(() => _statusFilter = 'completed'),
+                      ),
+                      Container(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: AppSpacing.sm,
+                          end: AppSpacing.xs,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.surface,
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                          border: Border.all(color: colors.outline),
+                        ),
+                        child: DropdownButton<PlannerPriority?>(
+                          value: _priorityFilter,
+                          underline: const SizedBox.shrink(),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          items: [
+                            DropdownMenuItem(
+                              value: null,
+                              child: Text(l10n.taskFilterPriority),
                             ),
+                            ...PlannerPriority.values.map(
+                              (priority) => DropdownMenuItem(
+                                value: priority,
+                                child: Text(_priorityLabel(l10n, priority)),
+                              ),
+                            ),
+                          ],
+                          onChanged: (value) =>
+                              setState(() => _priorityFilter = value),
+                        ),
+                      ),
+                      Semantics(
+                        label: l10n.taskSortBy,
+                        child: Container(
+                          padding: const EdgeInsetsDirectional.only(
+                            start: AppSpacing.sm,
+                            end: AppSpacing.xs,
                           ),
-                        ],
-                        onChanged: (value) =>
-                            setState(() => _priorityFilter = value),
+                          decoration: BoxDecoration(
+                            color: colors.surface,
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                            border: Border.all(color: colors.outline),
+                          ),
+                          child: DropdownButton<_TaskSortOrder>(
+                            key: const ValueKey('tasks-sort-dropdown'),
+                            value: _sortOrder,
+                            underline: const SizedBox.shrink(),
+                            icon: const Icon(Icons.sort_rounded),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            items: [
+                              DropdownMenuItem(
+                                value: _TaskSortOrder.dueDate,
+                                child: Text(l10n.taskDueDate),
+                              ),
+                              DropdownMenuItem(
+                                value: _TaskSortOrder.priority,
+                                child: Text(l10n.taskPriority),
+                              ),
+                              DropdownMenuItem(
+                                value: _TaskSortOrder.title,
+                                child: Text(l10n.taskTitle),
+                              ),
+                            ],
+                            onChanged: (value) {
+                              if (value != null) {
+                                setState(() => _sortOrder = value);
+                              }
+                            },
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -221,6 +281,7 @@ class _TasksPageState extends State<TasksPage> {
                             separatorBuilder: (_, _) =>
                                 const SizedBox(height: AppSpacing.sm),
                             itemBuilder: (context, index) => _TaskCard(
+                              key: ValueKey('task-card-${tasks[index].id}'),
                               item: tasks[index],
                               onToggle: () =>
                                   _toggleTask(context, tasks[index]),
@@ -245,6 +306,28 @@ class _TasksPageState extends State<TasksPage> {
         item.title.toLowerCase().contains(value) ||
         item.description.toLowerCase().contains(value) ||
         (item.subjectName?.toLowerCase().contains(value) ?? false);
+  }
+
+  int _compareTasks(PlannerItem left, PlannerItem right) {
+    final titleOrder = left.title.toLowerCase().compareTo(
+      right.title.toLowerCase(),
+    );
+    if (_sortOrder == _TaskSortOrder.title) return titleOrder;
+
+    if (_sortOrder == _TaskSortOrder.priority) {
+      final priorityOrder = right.priority.index.compareTo(left.priority.index);
+      if (priorityOrder != 0) return priorityOrder;
+    }
+
+    final leftDate = left.dateTime;
+    final rightDate = right.dateTime;
+    if (leftDate == null && rightDate != null) return 1;
+    if (leftDate != null && rightDate == null) return -1;
+    if (leftDate != null && rightDate != null) {
+      final dateOrder = leftDate.compareTo(rightDate);
+      if (dateOrder != 0) return dateOrder;
+    }
+    return titleOrder;
   }
 
   Future<void> _editTask(BuildContext context, [PlannerItem? existing]) async {
@@ -337,6 +420,7 @@ class _TaskCard extends StatelessWidget {
     required this.onToggle,
     required this.onEdit,
     required this.onDelete,
+    super.key,
   });
 
   final PlannerItem item;
@@ -347,8 +431,16 @@ class _TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = context.appColors;
     final date = item.dateTime;
+    final priorityColor = switch (item.priority) {
+      PlannerPriority.low => colors.sage,
+      PlannerPriority.medium => colors.gold,
+      PlannerPriority.high => colors.error,
+    };
+
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Row(
@@ -371,19 +463,32 @@ class _TaskCard extends StatelessWidget {
                       item.description,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colors.foregroundMuted),
                     ),
                   Wrap(
-                    spacing: AppSpacing.sm,
+                    spacing: AppSpacing.xs,
+                    runSpacing: AppSpacing.xxs,
                     children: [
-                      Text(_priorityLabel(l10n, item.priority)),
+                      _TaskMetaPill(
+                        icon: Icons.flag_rounded,
+                        label: _priorityLabel(l10n, item.priority),
+                        tint: priorityColor,
+                      ),
                       if (date != null)
-                        Text(
-                          DateFormat.yMMMd(
+                        _TaskMetaPill(
+                          icon: Icons.schedule_rounded,
+                          label: DateFormat.yMMMd(
                             Localizations.localeOf(context).toLanguageTag(),
                           ).add_jm().format(date),
+                          tint: colors.foregroundMuted,
                         ),
                       if (item.subjectName?.isNotEmpty ?? false)
-                        Text(item.subjectName!),
+                        _TaskMetaPill(
+                          icon: Icons.book_outlined,
+                          label: item.subjectName!,
+                          tint: colors.foregroundMuted,
+                        ),
                     ],
                   ),
                 ],
@@ -401,6 +506,52 @@ class _TaskCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _TaskMetaPill extends StatelessWidget {
+  const _TaskMetaPill({
+    required this.icon,
+    required this.label,
+    required this.tint,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.xs,
+        AppSpacing.xxs,
+        AppSpacing.xs,
+        AppSpacing.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: tint.withValues(alpha: colors.isDark ? 0.18 : 0.1),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: tint),
+          const SizedBox(width: AppSpacing.xxs),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 170),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colors.foreground, fontSize: 11),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -10,10 +10,14 @@ import 'package:smart_student_planner/features/authentication/presentation/pages
 import 'package:smart_student_planner/features/authentication/presentation/pages/login_page.dart';
 import 'package:smart_student_planner/features/authentication/presentation/pages/registration_page.dart';
 import 'package:smart_student_planner/features/authentication/presentation/pages/student_profile_setup_page.dart';
+import 'package:smart_student_planner/features/assistant/domain/repositories/assistant_repository.dart';
+import 'package:smart_student_planner/features/flashcards/domain/repositories/flashcards_repository.dart';
 import 'package:smart_student_planner/features/navigation/presentation/pages/app_shell.dart';
+import 'package:smart_student_planner/features/notes/domain/repositories/notes_repository.dart';
 import 'package:smart_student_planner/features/notifications/domain/repositories/local_notification_scheduler.dart';
 import 'package:smart_student_planner/features/notifications/domain/repositories/notification_repository.dart';
 import 'package:smart_student_planner/features/planner/domain/repositories/planner_repository.dart';
+import 'package:smart_student_planner/features/quizzes/domain/repositories/quizzes_repository.dart';
 import 'package:smart_student_planner/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:smart_student_planner/features/settings/domain/settings_repository.dart';
 import 'package:smart_student_planner/features/settings/presentation/cubit/language_cubit.dart';
@@ -38,6 +42,10 @@ class AppFlowRouter extends StatefulWidget {
     required this.settingsRepository,
     required this.profileRepository,
     required this.plannerRepository,
+    required this.notesRepository,
+    this.assistantRepository,
+    this.flashcardsRepository,
+    this.quizzesRepository,
     required this.notificationRepository,
     required this.notificationScheduler,
     required this.onboardingCompleted,
@@ -47,6 +55,10 @@ class AppFlowRouter extends StatefulWidget {
   final SettingsRepository settingsRepository;
   final StudentProfileRepository profileRepository;
   final PlannerRepository plannerRepository;
+  final NotesRepository notesRepository;
+  final AssistantRepository? assistantRepository;
+  final FlashcardsRepository? flashcardsRepository;
+  final QuizzesRepository? quizzesRepository;
   final NotificationRepository notificationRepository;
   final LocalNotificationScheduler notificationScheduler;
   final bool onboardingCompleted;
@@ -136,6 +148,10 @@ class _AppFlowRouterState extends State<AppFlowRouter> {
     _AppFlowRoute.home => AppShell(
       userProfile: _requiredProfile,
       plannerRepository: widget.plannerRepository,
+      notesRepository: widget.notesRepository,
+      assistantRepository: widget.assistantRepository,
+      flashcardsRepository: widget.flashcardsRepository,
+      quizzesRepository: widget.quizzesRepository,
       notificationRepository: widget.notificationRepository,
       notificationScheduler: widget.notificationScheduler,
       onEditProfile: () => _setRoute(_AppFlowRoute.profileEdit),

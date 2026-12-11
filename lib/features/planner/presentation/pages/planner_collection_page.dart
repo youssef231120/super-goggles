@@ -45,122 +45,134 @@ class _PlannerCollectionPageState extends State<PlannerCollectionPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BlocBuilder<PlannerCubit, PlannerState>(
-      builder: (context, state) {
-        final items = state.items
-            .where((item) => item.kind == widget.kind)
-            .toList(growable: false);
-        final query = _searchController.text.trim().toLowerCase();
-        final filteredItems = items
-            .where(
-              (item) =>
-                  query.isEmpty ||
-                  item.title.toLowerCase().contains(query) ||
-                  item.description.toLowerCase().contains(query) ||
-                  (item.subjectName?.toLowerCase().contains(query) ?? false),
-            )
-            .toList(growable: false);
-        if (state.status == PlannerLoadStatus.loading && state.items.isEmpty) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (state.status == PlannerLoadStatus.failure && state.items.isEmpty) {
-          return _CollectionError(onRetry: context.read<PlannerCubit>().watch);
-        }
-        return Material(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 680),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            _title(l10n, widget.kind),
-                            style: Theme.of(context).textTheme.headlineSmall,
+    return Scaffold(
+      appBar: AppBar(title: Text(_title(l10n, widget.kind))),
+      body: SafeArea(
+        child: BlocBuilder<PlannerCubit, PlannerState>(
+          builder: (context, state) {
+            final items = state.items
+                .where((item) => item.kind == widget.kind)
+                .toList(growable: false);
+            final query = _searchController.text.trim().toLowerCase();
+            final filteredItems = items
+                .where(
+                  (item) =>
+                      query.isEmpty ||
+                      item.title.toLowerCase().contains(query) ||
+                      item.description.toLowerCase().contains(query) ||
+                      (item.subjectName?.toLowerCase().contains(query) ??
+                          false),
+                )
+                .toList(growable: false);
+            if (state.status == PlannerLoadStatus.loading &&
+                state.items.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (state.status == PlannerLoadStatus.failure &&
+                state.items.isEmpty) {
+              return _CollectionError(
+                onRetry: context.read<PlannerCubit>().watch,
+              );
+            }
+            return Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.lg,
+                AppSpacing.md,
+                AppSpacing.lg,
+                AppSpacing.lg,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (items.isNotEmpty)
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: FilledButton.icon(
+                            onPressed: () => _edit(context),
+                            icon: const Icon(Icons.add_rounded),
+                            label: Text(_addLabel(l10n, widget.kind)),
                           ),
                         ),
-                        FilledButton.icon(
-                          onPressed: () => _edit(context),
-                          icon: const Icon(Icons.add_rounded),
-                          label: Text(_addLabel(l10n, widget.kind)),
+                      if (state.status == PlannerLoadStatus.failure) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        _CollectionErrorBanner(
+                          message: l10n.plannerLoadError,
+                          onRetry: context.read<PlannerCubit>().watch,
                         ),
                       ],
-                    ),
-                    if (state.status == PlannerLoadStatus.failure) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      Text(l10n.plannerLoadError),
-                    ],
-                    if (state.uploadProgress case final progress?) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      LinearProgressIndicator(value: progress),
-                    ],
-                    if (widget.kind == PlannerKind.studyMaterial) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      TextField(
-                        key: const ValueKey('study-material-search'),
-                        controller: _searchController,
-                        onChanged: (_) => setState(() {}),
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(Icons.search_rounded),
-                          hintText: l10n.materialsSearch,
-                          suffixIcon: _searchController.text.isEmpty
-                              ? null
-                              : IconButton(
-                                  onPressed: () {
-                                    _searchController.clear();
-                                    setState(() {});
-                                  },
-                                  icon: const Icon(Icons.close_rounded),
-                                ),
+                      if (state.uploadProgress case final progress?) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        LinearProgressIndicator(value: progress),
+                      ],
+                      if (widget.kind == PlannerKind.studyMaterial) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        TextField(
+                          key: const ValueKey('study-material-search'),
+                          controller: _searchController,
+                          onChanged: (_) => setState(() {}),
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(Icons.search_rounded),
+                            hintText: l10n.materialsSearch,
+                            suffixIcon: _searchController.text.isEmpty
+                                ? null
+                                : IconButton(
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      setState(() {});
+                                    },
+                                    icon: const Icon(Icons.close_rounded),
+                                  ),
+                          ),
                         ),
+                      ],
+                      if (items.isNotEmpty ||
+                          widget.kind == PlannerKind.studyMaterial)
+                        const SizedBox(height: AppSpacing.md),
+                      Expanded(
+                        child: items.isEmpty
+                            ? SingleChildScrollView(
+                                child: EmptyState(
+                                  icon: _icon(widget.kind),
+                                  title: _emptyTitle(l10n, widget.kind),
+                                  description: _emptyBody(l10n, widget.kind),
+                                  actionLabel: _addLabel(l10n, widget.kind),
+                                  onAction: () => _edit(context),
+                                ),
+                              )
+                            : filteredItems.isEmpty
+                            ? Center(
+                                child: Text(
+                                  widget.kind == PlannerKind.studyMaterial
+                                      ? l10n.materialsNoResults
+                                      : l10n.plannerNoResults,
+                                ),
+                              )
+                            : ListView.separated(
+                                itemCount: filteredItems.length,
+                                separatorBuilder: (_, _) =>
+                                    const SizedBox(height: AppSpacing.sm),
+                                itemBuilder: (context, index) => _RecordCard(
+                                  item: filteredItems[index],
+                                  onEdit: () =>
+                                      _edit(context, filteredItems[index]),
+                                  onDelete: () =>
+                                      _delete(context, filteredItems[index]),
+                                  onView: () =>
+                                      _view(context, filteredItems[index]),
+                                ),
+                              ),
                       ),
                     ],
-                    const SizedBox(height: AppSpacing.md),
-                    Expanded(
-                      child: items.isEmpty
-                          ? SingleChildScrollView(
-                              child: EmptyState(
-                                icon: _icon(widget.kind),
-                                title: _emptyTitle(l10n, widget.kind),
-                                description: _emptyBody(l10n, widget.kind),
-                                actionLabel: _addLabel(l10n, widget.kind),
-                                onAction: () => _edit(context),
-                              ),
-                            )
-                          : filteredItems.isEmpty
-                          ? Center(
-                              child: Text(
-                                widget.kind == PlannerKind.studyMaterial
-                                    ? l10n.materialsNoResults
-                                    : l10n.plannerNoResults,
-                              ),
-                            )
-                          : ListView.separated(
-                              itemCount: filteredItems.length,
-                              separatorBuilder: (_, _) =>
-                                  const SizedBox(height: AppSpacing.sm),
-                              itemBuilder: (context, index) => _RecordCard(
-                                item: filteredItems[index],
-                                onEdit: () =>
-                                    _edit(context, filteredItems[index]),
-                                onDelete: () =>
-                                    _delete(context, filteredItems[index]),
-                                onView: () =>
-                                    _view(context, filteredItems[index]),
-                              ),
-                            ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ),
-        );
-      },
+            );
+          },
+        ),
+      ),
     );
   }
 
@@ -386,37 +398,87 @@ class _RecordCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = context.appColors;
+    final details = [
+      if (item.subjectName != null) item.subjectName!,
+      if (item.dateTime != null) _formatDate(context, item.dateTime!),
+      if (item.location?.isNotEmpty ?? false) item.location!,
+      if (item.kind == PlannerKind.assignment)
+        _priorityLabel(l10n, item.priority),
+      if (item.kind == PlannerKind.assignment)
+        _assignmentStatusLabel(l10n, item.status),
+      if (item.attachments.isNotEmpty)
+        l10n.plannerAttachmentCount(item.attachments.length),
+    ];
+
     return Card(
-      child: ListTile(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: onView,
-        leading: Icon(_icon(item.kind)),
-        title: Text(item.title),
-        subtitle: Text(
-          [
-            if (item.subjectName != null) item.subjectName!,
-            if (item.dateTime != null) _formatDate(context, item.dateTime!),
-            if (item.location?.isNotEmpty ?? false) item.location!,
-            if (item.kind == PlannerKind.assignment)
-              _priorityLabel(l10n, item.priority),
-            if (item.kind == PlannerKind.assignment)
-              _assignmentStatusLabel(l10n, item.status),
-            if (item.attachments.isNotEmpty)
-              l10n.plannerAttachmentCount(item.attachments.length),
-          ].join(' • '),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: PopupMenuButton<String>(
-          onSelected: (value) {
-            if (value == 'edit') onEdit();
-            if (value == 'delete') onDelete();
-            if (value == 'view') onView();
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(value: 'view', child: Text(l10n.viewAction)),
-            PopupMenuItem(value: 'edit', child: Text(l10n.editAction)),
-            PopupMenuItem(value: 'delete', child: Text(l10n.deleteAction)),
-          ],
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.xs,
+            AppSpacing.sm,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: colors.primarySoft,
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                ),
+                child: Icon(
+                  _icon(item.kind),
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(color: colors.foreground),
+                    ),
+                    if (details.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.xxs),
+                      Text(
+                        details.join(' • '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colors.foregroundMuted),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              PopupMenuButton<String>(
+                tooltip: l10n.viewAction,
+                onSelected: (value) {
+                  if (value == 'edit') onEdit();
+                  if (value == 'delete') onDelete();
+                  if (value == 'view') onView();
+                },
+                itemBuilder: (context) => [
+                  PopupMenuItem(value: 'view', child: Text(l10n.viewAction)),
+                  PopupMenuItem(value: 'edit', child: Text(l10n.editAction)),
+                  PopupMenuItem(
+                    value: 'delete',
+                    child: Text(l10n.deleteAction),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -932,14 +994,43 @@ class _CollectionError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(l10n.plannerLoadError),
-          TextButton(onPressed: onRetry, child: Text(l10n.retryAction)),
-        ],
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.plannerLoadError, textAlign: TextAlign.center),
+            const SizedBox(height: AppSpacing.xs),
+            TextButton(onPressed: onRetry, child: Text(l10n.retryAction)),
+          ],
+        ),
       ),
     );
   }
+}
+
+class _CollectionErrorBanner extends StatelessWidget {
+  const _CollectionErrorBanner({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.errorContainer,
+    borderRadius: BorderRadius.circular(AppRadius.sm),
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Row(
+        children: [
+          Expanded(child: Text(message)),
+          TextButton(
+            onPressed: onRetry,
+            child: Text(AppLocalizations.of(context)!.retryAction),
+          ),
+        ],
+      ),
+    ),
+  );
 }

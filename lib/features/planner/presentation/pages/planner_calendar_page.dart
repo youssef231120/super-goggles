@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:smart_student_planner/core/theme/app_design_system.dart';
+import 'package:smart_student_planner/core/widgets/app_page_header.dart';
 import 'package:smart_student_planner/core/widgets/empty_state.dart';
 import 'package:smart_student_planner/features/planner/domain/entities/planner_item.dart';
 import 'package:smart_student_planner/features/planner/presentation/cubit/planner_cubit.dart';
@@ -24,6 +25,7 @@ class _PlannerCalendarPageState extends State<PlannerCalendarPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = context.appColors;
     final locale = Localizations.localeOf(context).toLanguageTag();
     return BlocBuilder<PlannerCubit, PlannerState>(
       builder: (context, state) {
@@ -53,29 +55,28 @@ class _PlannerCalendarPageState extends State<PlannerCalendarPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.navCalendar,
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () => setState(
-                          () => _selectedDate = DateUtils.dateOnly(
-                            DateTime.now(),
+                  AppPageHeader(
+                    title: l10n.navCalendar,
+                    icon: Icons.calendar_month_rounded,
+                    action: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        TextButton(
+                          onPressed: () => setState(
+                            () => _selectedDate = DateUtils.dateOnly(
+                              DateTime.now(),
+                            ),
                           ),
+                          child: Text(l10n.calendarToday),
                         ),
-                        child: Text(l10n.calendarToday),
-                      ),
-                      IconButton(
-                        tooltip: l10n.calendarAddAppointment,
-                        onPressed: () =>
-                            _openCollection(context, PlannerKind.appointment),
-                        icon: const Icon(Icons.add_circle_outline_rounded),
-                      ),
-                    ],
+                        IconButton(
+                          tooltip: l10n.calendarAddAppointment,
+                          onPressed: () =>
+                              _openCollection(context, PlannerKind.appointment),
+                          icon: const Icon(Icons.add_circle_outline_rounded),
+                        ),
+                      ],
+                    ),
                   ),
                   if (state.status == PlannerLoadStatus.failure) ...[
                     const SizedBox(height: AppSpacing.xs),
@@ -105,29 +106,44 @@ class _PlannerCalendarPageState extends State<PlannerCalendarPage> {
                         setState(() => _mode = selection.first),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  if (_mode == _CalendarMode.month)
-                    CalendarDatePicker(
-                      initialDate: _selectedDate,
-                      firstDate: DateTime(DateTime.now().year - 5),
-                      lastDate: DateTime(DateTime.now().year + 10),
-                      onDateChanged: (date) => setState(
-                        () => _selectedDate = DateUtils.dateOnly(date),
-                      ),
-                    )
-                  else if (_mode == _CalendarMode.week)
-                    _WeekSelector(
-                      selectedDate: _selectedDate,
-                      locale: locale,
-                      onSelected: (date) =>
-                          setState(() => _selectedDate = date),
-                    )
-                  else
-                    _DaySelector(
-                      selectedDate: _selectedDate,
-                      locale: locale,
-                      onSelected: (date) =>
-                          setState(() => _selectedDate = date),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      border: Border.all(color: colors.outline),
+                      boxShadow: AppShadows.card(colors),
                     ),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      child: KeyedSubtree(
+                        key: ValueKey(_mode),
+                        child: switch (_mode) {
+                          _CalendarMode.month => CalendarDatePicker(
+                            initialDate: _selectedDate,
+                            firstDate: DateTime(DateTime.now().year - 5),
+                            lastDate: DateTime(DateTime.now().year + 10),
+                            onDateChanged: (date) => setState(
+                              () => _selectedDate = DateUtils.dateOnly(date),
+                            ),
+                          ),
+                          _CalendarMode.week => _WeekSelector(
+                            selectedDate: _selectedDate,
+                            locale: locale,
+                            onSelected: (date) =>
+                                setState(() => _selectedDate = date),
+                          ),
+                          _CalendarMode.day => _DaySelector(
+                            selectedDate: _selectedDate,
+                            locale: locale,
+                            onSelected: (date) =>
+                                setState(() => _selectedDate = date),
+                          ),
+                        },
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     DateFormat.yMMMMd(locale).format(_selectedDate),
@@ -267,27 +283,87 @@ class _CalendarEventCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = context.appColors;
     final date = item.dateTime!;
+    final primary = Theme.of(context).colorScheme.primary;
+    final details = [
+      _eventKindLabel(l10n, item.kind),
+      if (item.location?.isNotEmpty ?? false) item.location!,
+      if (item.subjectName?.isNotEmpty ?? false) item.subjectName!,
+    ].join(' • ');
+
     return Card(
-      child: ListTile(
-        leading: Icon(_eventIcon(item.kind)),
-        title: Text(item.title),
-        subtitle: Text(
-          [
-            DateFormat.jm(locale).format(date),
-            _eventKindLabel(l10n, item.kind),
-            if (item.location?.isNotEmpty ?? false) item.location!,
-            if (item.subjectName?.isNotEmpty ?? false) item.subjectName!,
-          ].join(' • '),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: IconButton(
-          tooltip: l10n.viewAction,
-          onPressed: onManage,
-          icon: const Icon(Icons.arrow_forward_rounded),
-        ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: onManage,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Row(
+            children: [
+              Container(
+                width: 4,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: primary,
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: colors.primarySoft,
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                ),
+                child: Icon(_eventIcon(item.kind), color: primary, size: 21),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(color: colors.foreground),
+                    ),
+                    const SizedBox(height: AppSpacing.xxs),
+                    Text(
+                      details,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colors.foregroundMuted),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Row(
+                      children: [
+                        Icon(Icons.schedule_rounded, size: 14, color: primary),
+                        const SizedBox(width: AppSpacing.xxs),
+                        Text(
+                          DateFormat.jm(locale).format(date),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: primary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.viewAction,
+                onPressed: onManage,
+                icon: const Icon(Icons.arrow_forward_rounded),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

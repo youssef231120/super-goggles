@@ -37,6 +37,118 @@
   "quickCalendar": "Calendar",
   "quickFocus": "Focus",
   "quickNotes": "Notes",
+  "quickAssistant": "AI assistant",
+  "quickLearning": "Flashcards & quiz",
+  "assistantTitle": "AI study assistant",
+  "assistantDescription": "Ask a question about a subject, or save your study-material summaries here.",
+  "assistantNewConversation": "Start a conversation",
+  "assistantSelectSubject": "Choose a subject",
+  "assistantHistory": "Conversation history",
+  "assistantEmptyHistory": "Your saved conversations will appear here.",
+  "assistantChooseSubject": "Add a subject before starting a conversation.",
+  "assistantTypeMessage": "Ask a study question",
+  "assistantAsk": "Send question",
+  "assistantSummarize": "Summarize a PDF",
+  "assistantGenerateQuestions": "Generate practice questions",
+  "assistantPracticePrompt": "Create a short practice quiz from this PDF. Include multiple-choice options, identify each correct answer, and explain it briefly.",
+  "assistantSelectMaterial": "Choose study material",
+  "assistantNoMaterials": "No matching study materials are available.",
+  "assistantNoMessages": "Ask a question to begin this conversation.",
+  "assistantError": "The assistant could not respond. Check your connection and try again.",
+  "assistantUnsupportedMaterial": "AI processing currently supports PDF study materials only.",
+  "assistantPermissionError": "Your account cannot access that subject or material.",
+  "assistantRateLimit": "You have reached today's AI request limit. Try again tomorrow.",
+  "assistantInvalidResponse": "The AI response could not be validated. Please try again.",
+  "assistantDeleteConversation": "Delete conversation?",
+  "assistantDeleteConfirmation": "This conversation and its messages will be permanently deleted.",
+  "flashcardsTitle": "Flashcards",
+  "quizzesTitle": "Quizzes",
+  "studySubject": "Subject",
+  "allSubjects": "All subjects",
+  "flashcardAdd": "Create flashcard",
+  "flashcardQuestion": "Question",
+  "flashcardAnswer": "Answer",
+  "flashcardKnown": "Known",
+  "flashcardNeedsReview": "Need review",
+  "flashcardProgress": "{known} of {total} cards known",
+  "@flashcardProgress": {
+    "placeholders": {
+      "known": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "flashcardEmpty": "No flashcards yet. Create cards or generate them from a PDF study material.",
+  "flashcardStartReview": "Study cards",
+  "flashcardTapToFlip": "Tap the card to reveal its answer.",
+  "flashcardPrevious": "Previous",
+  "flashcardNext": "Next",
+  "flashcardGenerate": "Generate from PDF",
+  "flashcardGenerated": "Generated and saved {count} flashcards.",
+  "@flashcardGenerated": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "aiGenerationError": "AI generation failed. Check that the selected material is a supported PDF and try again.",
+  "studySaveError": "The change could not be saved. Check your connection and try again.",
+  "quizAdd": "Create quiz",
+  "quizGenerate": "Generate quiz from PDF",
+  "quizEmpty": "No quizzes yet. Create a quiz or generate one from a PDF study material.",
+  "quizTitle": "Quiz title",
+  "quizQuestion": "Question",
+  "quizOptionNumber": "Option {number}",
+  "@quizOptionNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
+  "quizCorrectOption": "Correct option",
+  "quizExplanation": "Explanation (optional)",
+  "quizCheckAnswer": "Check answer",
+  "quizStart": "Start quiz",
+  "quizNext": "Next question",
+  "quizFinish": "Finish quiz",
+  "quizScore": "Score: {score} of {total}",
+  "@quizScore": {
+    "placeholders": {
+      "score": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizCorrect": "Correct answer",
+  "quizIncorrect": "Not quite",
+  "quizQuestionProgress": "Question {current} of {total}",
+  "@quizQuestionProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizQuestionCount": "{count} questions",
+  "@quizQuestionCount": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "quizLastScore": "Last result: {score}/{total} · {attempts} attempts",
+  "@quizLastScore": {
+    "placeholders": {
+      "score": {"type": "int"},
+      "total": {"type": "int"},
+      "attempts": {"type": "int"}
+    }
+  },
+  "quizAddQuestion": "Add question",
+  "quizQuestionNumber": "Question {number}",
+  "@quizQuestionNumber": {
+    "placeholders": {"number": {"type": "int"}}
+  },
+  "quizYourAnswer": "Your answer",
+  "quizCorrectAnswer": "Correct answer",
+  "quizNoAnswer": "No answer",
+  "quizSubjectPerformance": "Subject performance: {score} correct out of {total} questions across {attempts} attempts",
+  "@quizSubjectPerformance": {
+    "placeholders": {
+      "score": {"type": "int"},
+      "total": {"type": "int"},
+      "attempts": {"type": "int"}
+    }
+  },
+  "backToStudyTools": "Back to study tools",
   "todayTasks": "Today's tasks",
   "seeAll": "See all",
   "priorityHigh": "High",
@@ -92,6 +204,57 @@
       "name": {}
     }
   },
+  "homeGreetingMorning": "Good morning, {name}",
+  "@homeGreetingMorning": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "homeGreetingAfternoon": "Good afternoon, {name}",
+  "@homeGreetingAfternoon": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "homeGreetingEvening": "Good evening, {name}",
+  "@homeGreetingEvening": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "homeTodayProgressLabel": "Today's progress",
+  "homeNextUp": "Next up",
+  "homeNoUpcoming": "Nothing upcoming",
+  "homeStartsIn": "Starts in {duration}",
+  "@homeStartsIn": {
+    "placeholders": {
+      "duration": {}
+    }
+  },
+  "homeOverdueTask": "You have 1 overdue task",
+  "homeOverdueTasks": "You have {count} overdue tasks",
+  "@homeOverdueTasks": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "@homeOverdueTasks": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "homeAgenda": "Your schedule",
+  "homeDueOverdue": "Overdue",
+  "homeDueToday": "Due today",
+  "homeDueTomorrow": "Due tomorrow",
+  "homeDueInDays": "Due in {days} days",
+  "@homeDueInDays": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "homeTaskCompleted": "Task marked as complete",
+  "undoAction": "Undo",
   "splashTagline": "Make space for what matters.",
   "onboardingSkip": "Skip",
   "onboardingBack": "Back",
@@ -216,6 +379,7 @@
   "taskFilterOpen": "Open",
   "taskFilterCompleted": "Completed",
   "taskFilterPriority": "Any priority",
+  "taskSortBy": "Sort tasks by",
   "plannerSearch": "Search",
   "plannerNoResults": "No tasks match your search or filters.",
   "plannerLoadError": "Couldn't load your planner items. Check your connection and try again.",
@@ -397,5 +561,55 @@
       }
     }
   },
-  "notificationsProfileSubtitle": "Manage study reminders and alert timing"
+  "notificationsProfileSubtitle": "Manage study reminders and alert timing",
+  "focusSubtitle": "Stay distraction-free with timed study sessions.",
+  "focusStart": "Start",
+  "focusPause": "Pause",
+  "focusResume": "Resume",
+  "focusReset": "Reset",
+  "focusStartAnother": "Start another",
+  "focusStatusReady": "Ready to focus",
+  "focusStatusRunning": "Focusing",
+  "focusStatusPaused": "Paused",
+  "focusStatusCompleted": "Session complete",
+  "focusCompletedTitle": "Timer completed!",
+  "focusCompletedBody": "Great work. Take a short break or start another focus session.",
+  "focusDurationTitle": "Session length",
+  "focusDurationMinutes": "{minutes} min",
+  "@focusDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusCustomDuration": "Custom",
+  "focusCustomMinutesLabel": "Focus minutes (1–180)",
+  "focusCustomMinutesInvalid": "Enter a number between 1 and 180 minutes.",
+  "focusResetToChangeDuration": "Reset the timer to change session length.",
+  "focusSessionsCompleted": "{count} completed",
+  "@focusSessionsCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusTaskLabel": "Focus task (optional)",
+  "focusNoTaskSelected": "No specific task",
+  "focusNoTasksHint": "Open tasks from your planner will appear here so you can focus on one.",
+  "noteAdd": "Add note",
+  "noteEdit": "Edit note",
+  "noteDeleteTitle": "Delete note?",
+  "noteTitleLabel": "Title",
+  "noteContentLabel": "Content",
+  "noteTitleRequired": "Enter a note title.",
+  "noteContentRequired": "Enter note content.",
+  "noteSaved": "Note saved.",
+  "noteDeleted": "Note deleted.",
+  "notesSearch": "Search notes",
+  "notesNoResults": "No notes match your search.",
+  "notesLoadError": "Couldn't load your notes. Check your connection and try again.",
+  "notesSaveError": "Couldn't save this note. Please try again.",
+  "notesDeleteError": "Couldn't delete this note. Please try again."
 }

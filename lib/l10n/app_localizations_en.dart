@@ -99,6 +99,244 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickNotes => 'Notes';
 
   @override
+  String get quickAssistant => 'AI assistant';
+
+  @override
+  String get quickLearning => 'Flashcards & quiz';
+
+  @override
+  String get assistantTitle => 'AI study assistant';
+
+  @override
+  String get assistantDescription =>
+      'Ask a question about a subject, or save your study-material summaries here.';
+
+  @override
+  String get assistantNewConversation => 'Start a conversation';
+
+  @override
+  String get assistantSelectSubject => 'Choose a subject';
+
+  @override
+  String get assistantHistory => 'Conversation history';
+
+  @override
+  String get assistantEmptyHistory =>
+      'Your saved conversations will appear here.';
+
+  @override
+  String get assistantChooseSubject =>
+      'Add a subject before starting a conversation.';
+
+  @override
+  String get assistantTypeMessage => 'Ask a study question';
+
+  @override
+  String get assistantAsk => 'Send question';
+
+  @override
+  String get assistantSummarize => 'Summarize a PDF';
+
+  @override
+  String get assistantGenerateQuestions => 'Generate practice questions';
+
+  @override
+  String get assistantPracticePrompt =>
+      'Create a short practice quiz from this PDF. Include multiple-choice options, identify each correct answer, and explain it briefly.';
+
+  @override
+  String get assistantSelectMaterial => 'Choose study material';
+
+  @override
+  String get assistantNoMaterials =>
+      'No matching study materials are available.';
+
+  @override
+  String get assistantNoMessages =>
+      'Ask a question to begin this conversation.';
+
+  @override
+  String get assistantError =>
+      'The assistant could not respond. Check your connection and try again.';
+
+  @override
+  String get assistantUnsupportedMaterial =>
+      'AI processing currently supports PDF study materials only.';
+
+  @override
+  String get assistantPermissionError =>
+      'Your account cannot access that subject or material.';
+
+  @override
+  String get assistantRateLimit =>
+      'You have reached today\'s AI request limit. Try again tomorrow.';
+
+  @override
+  String get assistantInvalidResponse =>
+      'The AI response could not be validated. Please try again.';
+
+  @override
+  String get assistantDeleteConversation => 'Delete conversation?';
+
+  @override
+  String get assistantDeleteConfirmation =>
+      'This conversation and its messages will be permanently deleted.';
+
+  @override
+  String get flashcardsTitle => 'Flashcards';
+
+  @override
+  String get quizzesTitle => 'Quizzes';
+
+  @override
+  String get studySubject => 'Subject';
+
+  @override
+  String get allSubjects => 'All subjects';
+
+  @override
+  String get flashcardAdd => 'Create flashcard';
+
+  @override
+  String get flashcardQuestion => 'Question';
+
+  @override
+  String get flashcardAnswer => 'Answer';
+
+  @override
+  String get flashcardKnown => 'Known';
+
+  @override
+  String get flashcardNeedsReview => 'Need review';
+
+  @override
+  String flashcardProgress(int known, int total) {
+    return '$known of $total cards known';
+  }
+
+  @override
+  String get flashcardEmpty =>
+      'No flashcards yet. Create cards or generate them from a PDF study material.';
+
+  @override
+  String get flashcardStartReview => 'Study cards';
+
+  @override
+  String get flashcardTapToFlip => 'Tap the card to reveal its answer.';
+
+  @override
+  String get flashcardPrevious => 'Previous';
+
+  @override
+  String get flashcardNext => 'Next';
+
+  @override
+  String get flashcardGenerate => 'Generate from PDF';
+
+  @override
+  String flashcardGenerated(int count) {
+    return 'Generated and saved $count flashcards.';
+  }
+
+  @override
+  String get aiGenerationError =>
+      'AI generation failed. Check that the selected material is a supported PDF and try again.';
+
+  @override
+  String get studySaveError =>
+      'The change could not be saved. Check your connection and try again.';
+
+  @override
+  String get quizAdd => 'Create quiz';
+
+  @override
+  String get quizGenerate => 'Generate quiz from PDF';
+
+  @override
+  String get quizEmpty =>
+      'No quizzes yet. Create a quiz or generate one from a PDF study material.';
+
+  @override
+  String get quizTitle => 'Quiz title';
+
+  @override
+  String get quizQuestion => 'Question';
+
+  @override
+  String quizOptionNumber(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String get quizCorrectOption => 'Correct option';
+
+  @override
+  String get quizExplanation => 'Explanation (optional)';
+
+  @override
+  String get quizCheckAnswer => 'Check answer';
+
+  @override
+  String get quizStart => 'Start quiz';
+
+  @override
+  String get quizNext => 'Next question';
+
+  @override
+  String get quizFinish => 'Finish quiz';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'Score: $score of $total';
+  }
+
+  @override
+  String get quizCorrect => 'Correct answer';
+
+  @override
+  String get quizIncorrect => 'Not quite';
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String quizQuestionCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String quizLastScore(int score, int total, int attempts) {
+    return 'Last result: $score/$total · $attempts attempts';
+  }
+
+  @override
+  String get quizAddQuestion => 'Add question';
+
+  @override
+  String quizQuestionNumber(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get quizYourAnswer => 'Your answer';
+
+  @override
+  String get quizCorrectAnswer => 'Correct answer';
+
+  @override
+  String get quizNoAnswer => 'No answer';
+
+  @override
+  String quizSubjectPerformance(int score, int total, int attempts) {
+    return 'Subject performance: $score correct out of $total questions across $attempts attempts';
+  }
+
+  @override
+  String get backToStudyTools => 'Back to study tools';
+
+  @override
   String get todayTasks => 'Today\'s tasks';
 
   @override
@@ -236,6 +474,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String greetingWithName(Object name) {
     return 'Welcome back, $name';
   }
+
+  @override
+  String homeGreetingMorning(Object name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String homeGreetingAfternoon(Object name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String homeGreetingEvening(Object name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get homeTodayProgressLabel => 'Today\'s progress';
+
+  @override
+  String get homeNextUp => 'Next up';
+
+  @override
+  String get homeNoUpcoming => 'Nothing upcoming';
+
+  @override
+  String homeStartsIn(Object duration) {
+    return 'Starts in $duration';
+  }
+
+  @override
+  String get homeOverdueTask => 'You have 1 overdue task';
+
+  @override
+  String homeOverdueTasks(int count) {
+    return 'You have $count overdue tasks';
+  }
+
+  @override
+  String get homeAgenda => 'Your schedule';
+
+  @override
+  String get homeDueOverdue => 'Overdue';
+
+  @override
+  String get homeDueToday => 'Due today';
+
+  @override
+  String get homeDueTomorrow => 'Due tomorrow';
+
+  @override
+  String homeDueInDays(int days) {
+    return 'Due in $days days';
+  }
+
+  @override
+  String get homeTaskCompleted => 'Task marked as complete';
+
+  @override
+  String get undoAction => 'Undo';
 
   @override
   String get splashTagline => 'Make space for what matters.';
@@ -618,6 +916,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskFilterPriority => 'Any priority';
 
   @override
+  String get taskSortBy => 'Sort tasks by';
+
+  @override
   String get plannerSearch => 'Search';
 
   @override
@@ -980,4 +1281,123 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsProfileSubtitle =>
       'Manage study reminders and alert timing';
+
+  @override
+  String get focusSubtitle =>
+      'Stay distraction-free with timed study sessions.';
+
+  @override
+  String get focusStart => 'Start';
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusResume => 'Resume';
+
+  @override
+  String get focusReset => 'Reset';
+
+  @override
+  String get focusStartAnother => 'Start another';
+
+  @override
+  String get focusStatusReady => 'Ready to focus';
+
+  @override
+  String get focusStatusRunning => 'Focusing';
+
+  @override
+  String get focusStatusPaused => 'Paused';
+
+  @override
+  String get focusStatusCompleted => 'Session complete';
+
+  @override
+  String get focusCompletedTitle => 'Timer completed!';
+
+  @override
+  String get focusCompletedBody =>
+      'Great work. Take a short break or start another focus session.';
+
+  @override
+  String get focusDurationTitle => 'Session length';
+
+  @override
+  String focusDurationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get focusCustomDuration => 'Custom';
+
+  @override
+  String get focusCustomMinutesLabel => 'Focus minutes (1–180)';
+
+  @override
+  String get focusCustomMinutesInvalid =>
+      'Enter a number between 1 and 180 minutes.';
+
+  @override
+  String get focusResetToChangeDuration =>
+      'Reset the timer to change session length.';
+
+  @override
+  String focusSessionsCompleted(int count) {
+    return '$count completed';
+  }
+
+  @override
+  String get focusTaskLabel => 'Focus task (optional)';
+
+  @override
+  String get focusNoTaskSelected => 'No specific task';
+
+  @override
+  String get focusNoTasksHint =>
+      'Open tasks from your planner will appear here so you can focus on one.';
+
+  @override
+  String get noteAdd => 'Add note';
+
+  @override
+  String get noteEdit => 'Edit note';
+
+  @override
+  String get noteDeleteTitle => 'Delete note?';
+
+  @override
+  String get noteTitleLabel => 'Title';
+
+  @override
+  String get noteContentLabel => 'Content';
+
+  @override
+  String get noteTitleRequired => 'Enter a note title.';
+
+  @override
+  String get noteContentRequired => 'Enter note content.';
+
+  @override
+  String get noteSaved => 'Note saved.';
+
+  @override
+  String get noteDeleted => 'Note deleted.';
+
+  @override
+  String get notesSearch => 'Search notes';
+
+  @override
+  String get notesNoResults => 'No notes match your search.';
+
+  @override
+  String get notesLoadError =>
+      'Couldn\'t load your notes. Check your connection and try again.';
+
+  @override
+  String get notesSaveError => 'Couldn\'t save this note. Please try again.';
+
+  @override
+  String get notesDeleteError =>
+      'Couldn\'t delete this note. Please try again.';
 }

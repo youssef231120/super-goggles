@@ -99,6 +99,239 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickNotes => 'ملاحظات';
 
   @override
+  String get quickAssistant => 'مساعد الدراسة الذكي';
+
+  @override
+  String get quickLearning => 'بطاقات واختبارات';
+
+  @override
+  String get assistantTitle => 'مساعد الدراسة الذكي';
+
+  @override
+  String get assistantDescription =>
+      'اسأل عن مادة دراسية أو احفظ ملخصات موادك هنا.';
+
+  @override
+  String get assistantNewConversation => 'بدء محادثة';
+
+  @override
+  String get assistantSelectSubject => 'اختر مادة';
+
+  @override
+  String get assistantHistory => 'سجل المحادثات';
+
+  @override
+  String get assistantEmptyHistory => 'ستظهر محادثاتك المحفوظة هنا.';
+
+  @override
+  String get assistantChooseSubject => 'أضف مادة قبل بدء المحادثة.';
+
+  @override
+  String get assistantTypeMessage => 'اكتب سؤالًا دراسيًا';
+
+  @override
+  String get assistantAsk => 'إرسال السؤال';
+
+  @override
+  String get assistantSummarize => 'تلخيص ملف PDF';
+
+  @override
+  String get assistantGenerateQuestions => 'إنشاء أسئلة تدريبية';
+
+  @override
+  String get assistantPracticePrompt =>
+      'أنشئ اختبارًا تدريبيًا قصيرًا من ملف PDF، مع خيارات متعددة وتحديد الإجابات الصحيحة وشرح موجز لكل إجابة.';
+
+  @override
+  String get assistantSelectMaterial => 'اختر مادة دراسية';
+
+  @override
+  String get assistantNoMaterials => 'لا توجد مواد دراسية مطابقة.';
+
+  @override
+  String get assistantNoMessages => 'ابدأ المحادثة بطرح سؤال.';
+
+  @override
+  String get assistantError =>
+      'تعذر الحصول على رد. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get assistantUnsupportedMaterial =>
+      'يدعم الذكاء الاصطناعي حاليًا ملفات PDF فقط.';
+
+  @override
+  String get assistantPermissionError =>
+      'لا يملك حسابك صلاحية الوصول إلى هذه المادة أو الملف.';
+
+  @override
+  String get assistantRateLimit =>
+      'وصلت إلى حد طلبات الذكاء الاصطناعي اليومي. حاول غدًا.';
+
+  @override
+  String get assistantInvalidResponse =>
+      'تعذر التحقق من رد الذكاء الاصطناعي. حاول مرة أخرى.';
+
+  @override
+  String get assistantDeleteConversation => 'حذف المحادثة؟';
+
+  @override
+  String get assistantDeleteConfirmation =>
+      'سيتم حذف هذه المحادثة ورسائلها نهائيًا.';
+
+  @override
+  String get flashcardsTitle => 'البطاقات التعليمية';
+
+  @override
+  String get quizzesTitle => 'الاختبارات';
+
+  @override
+  String get studySubject => 'المادة';
+
+  @override
+  String get allSubjects => 'كل المواد';
+
+  @override
+  String get flashcardAdd => 'إنشاء بطاقة';
+
+  @override
+  String get flashcardQuestion => 'السؤال';
+
+  @override
+  String get flashcardAnswer => 'الإجابة';
+
+  @override
+  String get flashcardKnown => 'أتقنتها';
+
+  @override
+  String get flashcardNeedsReview => 'تحتاج مراجعة';
+
+  @override
+  String flashcardProgress(int known, int total) {
+    return 'أتقنت $known من أصل $total بطاقة';
+  }
+
+  @override
+  String get flashcardEmpty =>
+      'لا توجد بطاقات بعد. أنشئ بطاقات أو ولّدها من ملف PDF.';
+
+  @override
+  String get flashcardStartReview => 'ابدأ المراجعة';
+
+  @override
+  String get flashcardTapToFlip => 'اضغط على البطاقة لإظهار الإجابة.';
+
+  @override
+  String get flashcardPrevious => 'السابق';
+
+  @override
+  String get flashcardNext => 'التالي';
+
+  @override
+  String get flashcardGenerate => 'إنشاء من PDF';
+
+  @override
+  String flashcardGenerated(int count) {
+    return 'تم إنشاء وحفظ $count بطاقة.';
+  }
+
+  @override
+  String get aiGenerationError =>
+      'تعذر الإنشاء بالذكاء الاصطناعي. تحقق من أن الملف PDF مدعوم وحاول مجددًا.';
+
+  @override
+  String get studySaveError => 'تعذر حفظ التغيير. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get quizAdd => 'إنشاء اختبار';
+
+  @override
+  String get quizGenerate => 'إنشاء اختبار من PDF';
+
+  @override
+  String get quizEmpty =>
+      'لا توجد اختبارات بعد. أنشئ اختبارًا أو ولّده من ملف PDF.';
+
+  @override
+  String get quizTitle => 'عنوان الاختبار';
+
+  @override
+  String get quizQuestion => 'السؤال';
+
+  @override
+  String quizOptionNumber(int number) {
+    return 'الخيار $number';
+  }
+
+  @override
+  String get quizCorrectOption => 'الإجابة الصحيحة';
+
+  @override
+  String get quizExplanation => 'التوضيح (اختياري)';
+
+  @override
+  String get quizCheckAnswer => 'تحقق من الإجابة';
+
+  @override
+  String get quizStart => 'ابدأ الاختبار';
+
+  @override
+  String get quizNext => 'السؤال التالي';
+
+  @override
+  String get quizFinish => 'إنهاء الاختبار';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'النتيجة: $score من $total';
+  }
+
+  @override
+  String get quizCorrect => 'إجابة صحيحة';
+
+  @override
+  String get quizIncorrect => 'إجابة غير صحيحة';
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String quizQuestionCount(int count) {
+    return '$count أسئلة';
+  }
+
+  @override
+  String quizLastScore(int score, int total, int attempts) {
+    return 'آخر نتيجة: $score/$total · $attempts محاولات';
+  }
+
+  @override
+  String get quizAddQuestion => 'إضافة سؤال';
+
+  @override
+  String quizQuestionNumber(int number) {
+    return 'السؤال $number';
+  }
+
+  @override
+  String get quizYourAnswer => 'إجابتك';
+
+  @override
+  String get quizCorrectAnswer => 'الإجابة الصحيحة';
+
+  @override
+  String get quizNoAnswer => 'لم تتم الإجابة';
+
+  @override
+  String quizSubjectPerformance(int score, int total, int attempts) {
+    return 'أداء المادة: $score إجابة صحيحة من $total سؤالًا عبر $attempts محاولة';
+  }
+
+  @override
+  String get backToStudyTools => 'العودة لأدوات الدراسة';
+
+  @override
   String get todayTasks => 'مهام اليوم';
 
   @override
@@ -234,6 +467,66 @@ class AppLocalizationsAr extends AppLocalizations {
   String greetingWithName(Object name) {
     return 'أهلًا بعودتك، $name';
   }
+
+  @override
+  String homeGreetingMorning(Object name) {
+    return 'صباح الخير، $name';
+  }
+
+  @override
+  String homeGreetingAfternoon(Object name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String homeGreetingEvening(Object name) {
+    return 'مساء النور، $name';
+  }
+
+  @override
+  String get homeTodayProgressLabel => 'إنجاز اليوم';
+
+  @override
+  String get homeNextUp => 'التالي';
+
+  @override
+  String get homeNoUpcoming => 'لا توجد مواعيد قادمة';
+
+  @override
+  String homeStartsIn(Object duration) {
+    return 'يبدأ بعد $duration';
+  }
+
+  @override
+  String get homeOverdueTask => 'لديك مهمة واحدة متأخرة';
+
+  @override
+  String homeOverdueTasks(int count) {
+    return 'المهام المتأخرة: $count';
+  }
+
+  @override
+  String get homeAgenda => 'جدولك';
+
+  @override
+  String get homeDueOverdue => 'متأخرة';
+
+  @override
+  String get homeDueToday => 'مستحقة اليوم';
+
+  @override
+  String get homeDueTomorrow => 'مستحقة غدًا';
+
+  @override
+  String homeDueInDays(int days) {
+    return 'مستحقة خلال $days أيام';
+  }
+
+  @override
+  String get homeTaskCompleted => 'تم تحديد المهمة كمكتملة';
+
+  @override
+  String get undoAction => 'تراجع';
 
   @override
   String get splashTagline => 'فسحة لما يستحق اهتمامك.';
@@ -610,6 +903,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskFilterPriority => 'كل الأولويات';
 
   @override
+  String get taskSortBy => 'ترتيب المهام حسب';
+
+  @override
   String get plannerSearch => 'بحث';
 
   @override
@@ -967,4 +1263,121 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationsProfileSubtitle =>
       'إدارة تذكيرات الدراسة وتوقيت التنبيهات';
+
+  @override
+  String get focusSubtitle => 'حافظ على تركيزك عبر جلسات دراسة مؤقتة.';
+
+  @override
+  String get focusStart => 'ابدأ';
+
+  @override
+  String get focusPause => 'إيقاف مؤقت';
+
+  @override
+  String get focusResume => 'استئناف';
+
+  @override
+  String get focusReset => 'إعادة ضبط';
+
+  @override
+  String get focusStartAnother => 'جلسة جديدة';
+
+  @override
+  String get focusStatusReady => 'جاهز للتركيز';
+
+  @override
+  String get focusStatusRunning => 'قيد التركيز';
+
+  @override
+  String get focusStatusPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get focusStatusCompleted => 'اكتملت الجلسة';
+
+  @override
+  String get focusCompletedTitle => 'انتهى المؤقت!';
+
+  @override
+  String get focusCompletedBody =>
+      'أحسنت! خذ استراحة قصيرة أو ابدأ جلسة تركيز أخرى.';
+
+  @override
+  String get focusDurationTitle => 'مدة الجلسة';
+
+  @override
+  String focusDurationMinutes(int minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get focusCustomDuration => 'مخصص';
+
+  @override
+  String get focusCustomMinutesLabel => 'دقائق التركيز (١–١٨٠)';
+
+  @override
+  String get focusCustomMinutesInvalid => 'أدخل رقمًا بين ١ و١٨٠ دقيقة.';
+
+  @override
+  String get focusResetToChangeDuration => 'أعد ضبط المؤقت لتغيير مدة الجلسة.';
+
+  @override
+  String focusSessionsCompleted(int count) {
+    return '$count مكتملة';
+  }
+
+  @override
+  String get focusTaskLabel => 'مهمة التركيز (اختياري)';
+
+  @override
+  String get focusNoTaskSelected => 'بدون مهمة محددة';
+
+  @override
+  String get focusNoTasksHint =>
+      'ستظهر المهام المفتوحة من مخططك هنا لتتمكن من التركيز عليها.';
+
+  @override
+  String get noteAdd => 'إضافة ملاحظة';
+
+  @override
+  String get noteEdit => 'تعديل الملاحظة';
+
+  @override
+  String get noteDeleteTitle => 'حذف الملاحظة؟';
+
+  @override
+  String get noteTitleLabel => 'العنوان';
+
+  @override
+  String get noteContentLabel => 'المحتوى';
+
+  @override
+  String get noteTitleRequired => 'أدخل عنوان الملاحظة.';
+
+  @override
+  String get noteContentRequired => 'أدخل محتوى الملاحظة.';
+
+  @override
+  String get noteSaved => 'تم حفظ الملاحظة.';
+
+  @override
+  String get noteDeleted => 'تم حذف الملاحظة.';
+
+  @override
+  String get notesSearch => 'بحث في الملاحظات';
+
+  @override
+  String get notesNoResults => 'لا توجد ملاحظات تطابق بحثك.';
+
+  @override
+  String get notesLoadError =>
+      'تعذّر تحميل ملاحظاتك. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get notesSaveError =>
+      'تعذّر حفظ هذه الملاحظة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get notesDeleteError =>
+      'تعذّر حذف هذه الملاحظة. يرجى المحاولة مرة أخرى.';
 }

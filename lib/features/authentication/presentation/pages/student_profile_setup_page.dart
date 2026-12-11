@@ -115,7 +115,6 @@ class _StudentProfileSetupPageState extends State<StudentProfileSetupPage> {
                                 ? l10n.validationNameRequired
                                 : null,
                             decoration: _decoration(
-                              context,
                               label: l10n.authFullName,
                               icon: Icons.person_outline_rounded,
                             ),
@@ -126,7 +125,6 @@ class _StudentProfileSetupPageState extends State<StudentProfileSetupPage> {
                             textCapitalization: TextCapitalization.words,
                             textInputAction: TextInputAction.next,
                             decoration: _decoration(
-                              context,
                               label: l10n.profileUniversity,
                               icon: Icons.account_balance_outlined,
                             ),
@@ -137,7 +135,6 @@ class _StudentProfileSetupPageState extends State<StudentProfileSetupPage> {
                             textCapitalization: TextCapitalization.words,
                             textInputAction: TextInputAction.done,
                             decoration: _decoration(
-                              context,
                               label: l10n.profileDepartment,
                               icon: Icons.menu_book_outlined,
                             ),
@@ -153,7 +150,6 @@ class _StudentProfileSetupPageState extends State<StudentProfileSetupPage> {
                             initialValue: _academicYear,
                             isExpanded: true,
                             decoration: _decoration(
-                              context,
                               label: l10n.profileAcademicYearHint,
                               icon: Icons.school_outlined,
                             ),
@@ -334,33 +330,8 @@ class _StudentProfileSetupPageState extends State<StudentProfileSetupPage> {
     );
   }
 
-  InputDecoration _decoration(
-    BuildContext context, {
-    required String label,
-    required IconData icon,
-  }) {
-    final colors = context.appColors;
-    return InputDecoration(
-      labelText: label,
-      prefixIcon: Icon(icon, size: 20),
-      filled: true,
-      fillColor: colors.surface,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        borderSide: BorderSide(color: colors.outline),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        borderSide: BorderSide(color: colors.outline),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        borderSide: BorderSide(
-          color: Theme.of(context).colorScheme.primary,
-          width: 1.5,
-        ),
-      ),
-    );
+  InputDecoration _decoration({required String label, required IconData icon}) {
+    return InputDecoration(labelText: label, prefixIcon: Icon(icon, size: 20));
   }
 
   Future<void> _save({bool skip = false}) async {

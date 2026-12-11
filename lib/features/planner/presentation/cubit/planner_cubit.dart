@@ -73,6 +73,19 @@ class PlannerCubit extends Cubit<PlannerState> {
         );
   }
 
+  Future<void> refresh() async {
+    final loading = stream.firstWhere(
+      (state) => state.status == PlannerLoadStatus.loading,
+    );
+    watch();
+    await loading;
+    await stream.firstWhere(
+      (state) =>
+          state.status == PlannerLoadStatus.success ||
+          state.status == PlannerLoadStatus.failure,
+    );
+  }
+
   Future<void> save(PlannerItem item) async {
     try {
       final savedItem = item.copyWith(userId: userId);

@@ -266,6 +266,414 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get quickNotes;
 
+  /// No description provided for @quickAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant'**
+  String get quickAssistant;
+
+  /// No description provided for @quickLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashcards & quiz'**
+  String get quickLearning;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI study assistant'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question about a subject, or save your study-material summaries here.'**
+  String get assistantDescription;
+
+  /// No description provided for @assistantNewConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation'**
+  String get assistantNewConversation;
+
+  /// No description provided for @assistantSelectSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subject'**
+  String get assistantSelectSubject;
+
+  /// No description provided for @assistantHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation history'**
+  String get assistantHistory;
+
+  /// No description provided for @assistantEmptyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved conversations will appear here.'**
+  String get assistantEmptyHistory;
+
+  /// No description provided for @assistantChooseSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subject before starting a conversation.'**
+  String get assistantChooseSubject;
+
+  /// No description provided for @assistantTypeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a study question'**
+  String get assistantTypeMessage;
+
+  /// No description provided for @assistantAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Send question'**
+  String get assistantAsk;
+
+  /// No description provided for @assistantSummarize.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize a PDF'**
+  String get assistantSummarize;
+
+  /// No description provided for @assistantGenerateQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate practice questions'**
+  String get assistantGenerateQuestions;
+
+  /// No description provided for @assistantPracticePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a short practice quiz from this PDF. Include multiple-choice options, identify each correct answer, and explain it briefly.'**
+  String get assistantPracticePrompt;
+
+  /// No description provided for @assistantSelectMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose study material'**
+  String get assistantSelectMaterial;
+
+  /// No description provided for @assistantNoMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching study materials are available.'**
+  String get assistantNoMaterials;
+
+  /// No description provided for @assistantNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question to begin this conversation.'**
+  String get assistantNoMessages;
+
+  /// No description provided for @assistantError.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant could not respond. Check your connection and try again.'**
+  String get assistantError;
+
+  /// No description provided for @assistantUnsupportedMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'AI processing currently supports PDF study materials only.'**
+  String get assistantUnsupportedMaterial;
+
+  /// No description provided for @assistantPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot access that subject or material.'**
+  String get assistantPermissionError;
+
+  /// No description provided for @assistantRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached today\'s AI request limit. Try again tomorrow.'**
+  String get assistantRateLimit;
+
+  /// No description provided for @assistantInvalidResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI response could not be validated. Please try again.'**
+  String get assistantInvalidResponse;
+
+  /// No description provided for @assistantDeleteConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete conversation?'**
+  String get assistantDeleteConversation;
+
+  /// No description provided for @assistantDeleteConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation and its messages will be permanently deleted.'**
+  String get assistantDeleteConfirmation;
+
+  /// No description provided for @flashcardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashcards'**
+  String get flashcardsTitle;
+
+  /// No description provided for @quizzesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quizzes'**
+  String get quizzesTitle;
+
+  /// No description provided for @studySubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get studySubject;
+
+  /// No description provided for @allSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'All subjects'**
+  String get allSubjects;
+
+  /// No description provided for @flashcardAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Create flashcard'**
+  String get flashcardAdd;
+
+  /// No description provided for @flashcardQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get flashcardQuestion;
+
+  /// No description provided for @flashcardAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get flashcardAnswer;
+
+  /// No description provided for @flashcardKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known'**
+  String get flashcardKnown;
+
+  /// No description provided for @flashcardNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Need review'**
+  String get flashcardNeedsReview;
+
+  /// No description provided for @flashcardProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{known} of {total} cards known'**
+  String flashcardProgress(int known, int total);
+
+  /// No description provided for @flashcardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No flashcards yet. Create cards or generate them from a PDF study material.'**
+  String get flashcardEmpty;
+
+  /// No description provided for @flashcardStartReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Study cards'**
+  String get flashcardStartReview;
+
+  /// No description provided for @flashcardTapToFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the card to reveal its answer.'**
+  String get flashcardTapToFlip;
+
+  /// No description provided for @flashcardPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get flashcardPrevious;
+
+  /// No description provided for @flashcardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get flashcardNext;
+
+  /// No description provided for @flashcardGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate from PDF'**
+  String get flashcardGenerate;
+
+  /// No description provided for @flashcardGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated and saved {count} flashcards.'**
+  String flashcardGenerated(int count);
+
+  /// No description provided for @aiGenerationError.
+  ///
+  /// In en, this message translates to:
+  /// **'AI generation failed. Check that the selected material is a supported PDF and try again.'**
+  String get aiGenerationError;
+
+  /// No description provided for @studySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be saved. Check your connection and try again.'**
+  String get studySaveError;
+
+  /// No description provided for @quizAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Create quiz'**
+  String get quizAdd;
+
+  /// No description provided for @quizGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate quiz from PDF'**
+  String get quizGenerate;
+
+  /// No description provided for @quizEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No quizzes yet. Create a quiz or generate one from a PDF study material.'**
+  String get quizEmpty;
+
+  /// No description provided for @quizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz title'**
+  String get quizTitle;
+
+  /// No description provided for @quizQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get quizQuestion;
+
+  /// No description provided for @quizOptionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {number}'**
+  String quizOptionNumber(int number);
+
+  /// No description provided for @quizCorrectOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct option'**
+  String get quizCorrectOption;
+
+  /// No description provided for @quizExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation (optional)'**
+  String get quizExplanation;
+
+  /// No description provided for @quizCheckAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Check answer'**
+  String get quizCheckAnswer;
+
+  /// No description provided for @quizStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start quiz'**
+  String get quizStart;
+
+  /// No description provided for @quizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get quizNext;
+
+  /// No description provided for @quizFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish quiz'**
+  String get quizFinish;
+
+  /// No description provided for @quizScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score: {score} of {total}'**
+  String quizScore(int score, int total);
+
+  /// No description provided for @quizCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer'**
+  String get quizCorrect;
+
+  /// No description provided for @quizIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get quizIncorrect;
+
+  /// No description provided for @quizQuestionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String quizQuestionProgress(int current, int total);
+
+  /// No description provided for @quizQuestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String quizQuestionCount(int count);
+
+  /// No description provided for @quizLastScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Last result: {score}/{total} · {attempts} attempts'**
+  String quizLastScore(int score, int total, int attempts);
+
+  /// No description provided for @quizAddQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Add question'**
+  String get quizAddQuestion;
+
+  /// No description provided for @quizQuestionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number}'**
+  String quizQuestionNumber(int number);
+
+  /// No description provided for @quizYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get quizYourAnswer;
+
+  /// No description provided for @quizCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer'**
+  String get quizCorrectAnswer;
+
+  /// No description provided for @quizNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get quizNoAnswer;
+
+  /// No description provided for @quizSubjectPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject performance: {score} correct out of {total} questions across {attempts} attempts'**
+  String quizSubjectPerformance(int score, int total, int attempts);
+
+  /// No description provided for @backToStudyTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to study tools'**
+  String get backToStudyTools;
+
   /// No description provided for @todayTasks.
   ///
   /// In en, this message translates to:
@@ -522,6 +930,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome back, {name}'**
   String greetingWithName(Object name);
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String homeGreetingMorning(Object name);
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String homeGreetingAfternoon(Object name);
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String homeGreetingEvening(Object name);
+
+  /// No description provided for @homeTodayProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s progress'**
+  String get homeTodayProgressLabel;
+
+  /// No description provided for @homeNextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up'**
+  String get homeNextUp;
+
+  /// No description provided for @homeNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing upcoming'**
+  String get homeNoUpcoming;
+
+  /// No description provided for @homeStartsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in {duration}'**
+  String homeStartsIn(Object duration);
+
+  /// No description provided for @homeOverdueTask.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 1 overdue task'**
+  String get homeOverdueTask;
+
+  /// No description provided for @homeOverdueTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} overdue tasks'**
+  String homeOverdueTasks(int count);
+
+  /// No description provided for @homeAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Your schedule'**
+  String get homeAgenda;
+
+  /// No description provided for @homeDueOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get homeDueOverdue;
+
+  /// No description provided for @homeDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get homeDueToday;
+
+  /// No description provided for @homeDueTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get homeDueTomorrow;
+
+  /// No description provided for @homeDueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in {days} days'**
+  String homeDueInDays(int days);
+
+  /// No description provided for @homeTaskCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task marked as complete'**
+  String get homeTaskCompleted;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
 
   /// No description provided for @splashTagline.
   ///
@@ -1231,6 +1735,12 @@ abstract class AppLocalizations {
   /// **'Any priority'**
   String get taskFilterPriority;
 
+  /// No description provided for @taskSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort tasks by'**
+  String get taskSortBy;
+
   /// No description provided for @plannerSearch.
   ///
   /// In en, this message translates to:
@@ -1866,6 +2376,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage study reminders and alert timing'**
   String get notificationsProfileSubtitle;
+
+  /// No description provided for @focusSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay distraction-free with timed study sessions.'**
+  String get focusSubtitle;
+
+  /// No description provided for @focusStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get focusStart;
+
+  /// No description provided for @focusPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get focusPause;
+
+  /// No description provided for @focusResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get focusResume;
+
+  /// No description provided for @focusReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get focusReset;
+
+  /// No description provided for @focusStartAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Start another'**
+  String get focusStartAnother;
+
+  /// No description provided for @focusStatusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to focus'**
+  String get focusStatusReady;
+
+  /// No description provided for @focusStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing'**
+  String get focusStatusRunning;
+
+  /// No description provided for @focusStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get focusStatusPaused;
+
+  /// No description provided for @focusStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get focusStatusCompleted;
+
+  /// No description provided for @focusCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer completed!'**
+  String get focusCompletedTitle;
+
+  /// No description provided for @focusCompletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Great work. Take a short break or start another focus session.'**
+  String get focusCompletedBody;
+
+  /// No description provided for @focusDurationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session length'**
+  String get focusDurationTitle;
+
+  /// No description provided for @focusDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String focusDurationMinutes(int minutes);
+
+  /// No description provided for @focusCustomDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get focusCustomDuration;
+
+  /// No description provided for @focusCustomMinutesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes (1–180)'**
+  String get focusCustomMinutesLabel;
+
+  /// No description provided for @focusCustomMinutesInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 1 and 180 minutes.'**
+  String get focusCustomMinutesInvalid;
+
+  /// No description provided for @focusResetToChangeDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the timer to change session length.'**
+  String get focusResetToChangeDuration;
+
+  /// No description provided for @focusSessionsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} completed'**
+  String focusSessionsCompleted(int count);
+
+  /// No description provided for @focusTaskLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus task (optional)'**
+  String get focusTaskLabel;
+
+  /// No description provided for @focusNoTaskSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No specific task'**
+  String get focusNoTaskSelected;
+
+  /// No description provided for @focusNoTasksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tasks from your planner will appear here so you can focus on one.'**
+  String get focusNoTasksHint;
+
+  /// No description provided for @noteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get noteAdd;
+
+  /// No description provided for @noteEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get noteEdit;
+
+  /// No description provided for @noteDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note?'**
+  String get noteDeleteTitle;
+
+  /// No description provided for @noteTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get noteTitleLabel;
+
+  /// No description provided for @noteContentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get noteContentLabel;
+
+  /// No description provided for @noteTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a note title.'**
+  String get noteTitleRequired;
+
+  /// No description provided for @noteContentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter note content.'**
+  String get noteContentRequired;
+
+  /// No description provided for @noteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Note saved.'**
+  String get noteSaved;
+
+  /// No description provided for @noteDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Note deleted.'**
+  String get noteDeleted;
+
+  /// No description provided for @notesSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes'**
+  String get notesSearch;
+
+  /// No description provided for @notesNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes match your search.'**
+  String get notesNoResults;
+
+  /// No description provided for @notesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your notes. Check your connection and try again.'**
+  String get notesLoadError;
+
+  /// No description provided for @notesSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save this note. Please try again.'**
+  String get notesSaveError;
+
+  /// No description provided for @notesDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete this note. Please try again.'**
+  String get notesDeleteError;
 }
 
 class _AppLocalizationsDelegate

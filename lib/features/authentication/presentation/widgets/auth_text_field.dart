@@ -53,16 +53,17 @@ class _AuthTextFieldState extends State<AuthTextField> {
       textCapitalization: widget.textCapitalization,
       autocorrect: !widget.obscureText,
       enableSuggestions: !widget.obscureText,
-      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-        color: colors.foreground,
-      ),
+      style: Theme.of(context).textTheme.bodyLarge
+          ?.copyWith(color: colors.foreground),
       decoration: InputDecoration(
         labelText: widget.label,
         helperText: widget.helperText,
         prefixIcon: Icon(widget.icon, size: 20),
         suffixIcon: widget.obscureText
             ? IconButton(
-                tooltip: _obscureText ? l10n.authShowPassword : l10n.authHidePassword,
+                tooltip: _obscureText
+                    ? l10n.authShowPassword
+                    : l10n.authHidePassword,
                 onPressed: () => setState(() => _obscureText = !_obscureText),
                 icon: Icon(
                   _obscureText
@@ -71,37 +72,6 @@ class _AuthTextFieldState extends State<AuthTextField> {
                 ),
               )
             : null,
-        filled: true,
-        fillColor: colors.surface,
-        contentPadding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpacing.md,
-          AppSpacing.md,
-          AppSpacing.md,
-          AppSpacing.md,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(color: colors.outline),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(color: colors.outline),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(
-            color: Theme.of(context).colorScheme.primary,
-            width: 1.5,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(color: colors.error),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(color: colors.error, width: 1.5),
-        ),
       ),
     );
   }

@@ -105,9 +105,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             color: selected
                                 ? colors.heroStart
                                 : colors.sage.withValues(alpha: 0.45),
-                            borderRadius: BorderRadius.circular(
-                              AppRadius.pill,
-                            ),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                           ),
                         );
                       }),
@@ -192,14 +190,8 @@ class _LanguageSelector extends StatelessWidget {
         textStyle: Theme.of(context).textTheme.bodySmall,
       ),
       segments: [
-        ButtonSegment(
-          value: 'en',
-          label: Text(l10n.onboardingEnglish),
-        ),
-        ButtonSegment(
-          value: 'ar',
-          label: Text(l10n.onboardingArabic),
-        ),
+        ButtonSegment(value: 'en', label: Text(l10n.onboardingEnglish)),
+        ButtonSegment(value: 'ar', label: Text(l10n.onboardingArabic)),
       ],
       selected: {languageCode},
       onSelectionChanged: (selection) {
@@ -212,10 +204,7 @@ class _LanguageSelector extends StatelessWidget {
 }
 
 class _OnboardingPageContent extends StatelessWidget {
-  const _OnboardingPageContent({
-    required this.page,
-    required this.maxHeight,
-  });
+  const _OnboardingPageContent({required this.page, required this.maxHeight});
 
   final int page;
   final double maxHeight;
@@ -249,9 +238,18 @@ class _OnboardingPageContent extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SizedBox(
+              Container(
                 height: illustrationHeight,
-                child: OnboardingIllustration(page: page),
+                decoration: BoxDecoration(
+                  color: colors.primarySoft,
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  border: Border.all(color: colors.outline),
+                  boxShadow: AppShadows.card(colors),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  child: OnboardingIllustration(page: page),
+                ),
               ),
               SizedBox(height: maxHeight < 650 ? AppSpacing.lg : AppSpacing.xl),
               AnimatedSwitcher(
@@ -260,9 +258,8 @@ class _OnboardingPageContent extends StatelessWidget {
                   title,
                   key: ValueKey('onboarding-title-$page'),
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: colors.foreground,
-                  ),
+                  style: Theme.of(context).textTheme.headlineSmall
+                      ?.copyWith(color: colors.foreground),
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -272,9 +269,8 @@ class _OnboardingPageContent extends StatelessWidget {
                   description,
                   key: ValueKey('onboarding-body-$page'),
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: colors.foregroundMuted,
-                  ),
+                  style: Theme.of(context).textTheme.bodyLarge
+                      ?.copyWith(color: colors.foregroundMuted),
                 ),
               ),
             ],

@@ -44,6 +44,7 @@ dependencies:
   url_launcher: ^6.3.3
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
+  cloud_functions: ^7.1.0
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +69,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
+          weight: 400
     - family: Cairo
       fonts:
         - asset: assets/fonts/Cairo-Regular.ttf
